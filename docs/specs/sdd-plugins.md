@@ -54,8 +54,7 @@ plugins/sdd-engineering/
 ├── skills/run-plan/             # SKILL.md, references/briefs.md, scripts/preflight.mjs
 ├── skills/workflow-retro/       # SKILL.md, scripts/collect.mjs
 ├── hooks/hooks.json             # limits for the agents
-├── scripts/                     # hook scripts, verify.mjs, shared code, tests
-└── evals/
+└── scripts/                     # hook scripts and shared code
 ```
 
 **Not moved:** product specs and plans, secrets, caches and run state, `CLAUDE.md` and `INSIGHTS.md` files,
@@ -130,7 +129,7 @@ project and the hooks need them too.
 - **PORT-5.** `architecture-reviewer` takes its rules from the project's own architecture docs first, then from the
   shared skills. If neither fits the stack, it says so and gives no findings.
 - **PORT-6.** `researcher` and `spec-creator` lose their DevDigest traps, MCP tools and package names. `spec-creator`
-  accepts Figma links only if the user's Figma tools are available to it.
+  asks for screenshots instead of opening Figma links, because the names of Figma tools differ between setups.
 
 ### Paths and names
 
@@ -163,7 +162,10 @@ a plain copy would silently lose every limit, including read-only Bash.
   `sdd-engineering` each carry a copy of the read-only guard in `scripts/shared/`. `validate.py` fails if the copies
   differ.
 - **HOOK-5.** Code imported from `pr-self-review` (file matching, skill routing) is copied into `scripts/`. The check
-  cache is left out of 1.0.0.
+  cache is left out of 1.0.0, and so is `verify.mjs`: agents run the configured commands directly.
+- **HOOK-6.** Hooks never run commands from the project's settings. A hook starts without a permission prompt, so a
+  command in a cloned repository could run unseen. The report check only looks in the transcript for the commands that the
+  implementer ran.
 
 ## 5. How the flow works
 
@@ -179,7 +181,8 @@ This is the core of the `sdd-engineering` README.
 | 6. Build | `/sdd-engineering:run-plan <plan>` | See below |
 | 7. Look back, optional | `/sdd-engineering:workflow-retro` | Numbers and proposed improvements |
 
-`run-plan` checks the plan, then runs:
+`run-plan` checks the plan and passes it to the agents as a path. It keeps its state in `.sdd/`, which Git ignores. Then
+it runs:
 
 1. `implementer`, one run per batch of steps.
 2. `architecture-reviewer` and `plan-verifier` in gap mode, in parallel.

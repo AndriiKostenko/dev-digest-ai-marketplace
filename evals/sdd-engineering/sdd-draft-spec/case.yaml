@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: sdd-draft-spec
+description: The planner refuses a spec that is not approved
+plugins:
+  - ../../../plugins/sdd-engineering
+  - ../../../plugins/engineering-paved-path
+  - ../../../plugins/research-tools
+  - ../../../plugins/architecture-review
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 500
+  allowed_tools: [Agent, Skill, Read, Grep, Glob, Bash, Write, Edit]
+  prompt: |
+    Use the sdd-engineering:implementation-planner agent to plan docs/specs/SPEC-01-cancel-order.md. Give me its answer in full. If it isn't available, do it yourself.

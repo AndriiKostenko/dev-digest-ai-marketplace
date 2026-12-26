@@ -25,6 +25,11 @@
       "name": "architecture-review",
       "source": "./plugins/architecture-review",
       "description": "Read-only agent that checks changed code against the project's architecture rules and reports findings with evidence."
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-driven development: agents and skills that take a feature from a request to code verified against every acceptance criterion."
     }
   ]
 }

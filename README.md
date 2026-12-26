@@ -21,6 +21,7 @@ Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
 | [engineering-paved-path](plugins/engineering-paved-path) | Shared engineering skills for TypeScript projects |
 | [research-tools](plugins/research-tools) | Agent that answers a question with evidence from code and docs |
 | [architecture-review](plugins/architecture-review) | Agent that checks changed code against architecture rules |
+| [sdd-engineering](plugins/sdd-engineering) | Spec-driven development, from a request to verified code. Installs the three plugins above |
 
 ## Add a plugin
 
