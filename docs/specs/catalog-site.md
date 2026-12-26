@@ -127,6 +127,8 @@ interface Plugin {
   description: string;
   version?: string;
   author?: string;
+  claudeCode?: string; // Supported versions, from engines in plugin.json
+  dependencies: { name: string; version?: string; marketplace?: string }[];
   keywords: string[];
   aliases: string[];
   sourceKind: "local" | "external";
@@ -229,7 +231,8 @@ that doesn't exist fails the build.
 
 **Story:** before installing, I see exactly what I'm getting.
 
-- **ART-1.** A plugin page shows the description, version, author, install commands, components, file structure,
+- **ART-1.** A plugin page shows the description, version, author, supported Claude Code versions,
+  dependencies, install commands, components, file structure,
   README, releases and the "What runs on your machine" block.
 - **ART-2.** A component page shows its full text, its parent plugin and that plugin's install command.
 - **ART-3.** Every file links to GitHub at the commit the site was built from.

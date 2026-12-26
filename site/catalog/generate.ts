@@ -5,7 +5,7 @@ import { CHANGELOG, readReleases } from "./changelog.ts";
 import { type Declaration, MANIFEST, readComponents } from "./components.ts";
 import { fileUrl } from "./links.ts";
 import { asArray, isObject, type Json, MARKETPLACE, PluginFiles, Report, text } from "./source.ts";
-import type { Catalog, Component, Plugin } from "./types.ts";
+import type { Catalog, Component, Dependency, Plugin } from "./types.ts";
 
 const MIN_DESCRIPTION = 40;
 
@@ -72,6 +72,7 @@ export async function generateCatalog(options: Options): Promise<{ catalog: Cata
   function describe(name: string, entry: Json, manifest: Json) {
     const pick = (key: string) => entry[key] ?? manifest[key];
     const author = pick("author");
+    const engines = pick("engines");
     const words = [...asArray(pick("keywords")), ...asArray(entry.tags), ...asArray(entry.category)];
     return {
       name,
@@ -79,6 +80,8 @@ export async function generateCatalog(options: Options): Promise<{ catalog: Cata
       description: text(pick("description")),
       version: text(manifest.version ?? entry.version) || undefined,
       author: text(isObject(author) ? author.name : author) || undefined,
+      claudeCode: (isObject(engines) && text(engines["claude-code"])) || undefined,
+      dependencies: asArray(pick("dependencies")).map(readDependency).filter(({ name }) => name),
       keywords: [...new Set(words.map(text).filter(Boolean))],
       aliases: takeAliases(name),
     };
@@ -153,6 +156,12 @@ export async function generateCatalog(options: Options): Promise<{ catalog: Cata
     }
     return result;
   }
+}
+
+/** A dependency is a name, or an object with a version range. */
+function readDependency(value: unknown): Dependency {
+  if (!isObject(value)) return { name: text(value) };
+  return { name: text(value.name), version: text(value.version) || undefined, marketplace: text(value.marketplace) || undefined };
 }
 
 function externalUrl(source: unknown): string | undefined {

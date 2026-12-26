@@ -116,6 +116,17 @@ describe("the sample marketplace", () => {
     assert.deepEqual(reasons("entry-only"), ["README.md is missing", "CHANGELOG.md has no releases"]);
   });
 
+  test("reads dependencies and the supported Claude Code versions", () => {
+    assert.equal(plugin("qa-kit").claudeCode, ">=2.1.110");
+    assert.deepEqual(plugin("qa-kit").dependencies, [
+      { name: "docs-kit" },
+      { name: "code-quality", version: "^1.0.0", marketplace: undefined },
+      { name: "shared-tools", version: "~2.1.0", marketplace: "other-marketplace" },
+    ]);
+    assert.equal(plugin("docs-kit").claudeCode, undefined);
+    assert.deepEqual(plugin("docs-kit").dependencies, []);
+  });
+
   test("follows renames to the current name", () => {
     assert.deepEqual(catalog.renames, { docs: "docs-kit", "docs-tools": "docs-kit", legacy: null });
   });

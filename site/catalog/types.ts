@@ -14,6 +14,10 @@ export interface Plugin {
   description: string;
   version?: string;
   author?: string;
+  /** Claude Code versions that the plugin supports, such as ">=2.1.110". */
+  claudeCode?: string;
+  /** Plugins that are installed together with this one. */
+  dependencies: Dependency[];
   keywords: string[];
   aliases: string[];
   /** External plugins live in another place, so only their marketplace entry is known. */
@@ -30,6 +34,14 @@ export interface Plugin {
   footprint?: Footprint;
   /** Local plugins only. */
   health?: Record<HealthCheck, { ok: boolean; reasons: string[] }>;
+}
+
+export interface Dependency {
+  name: string;
+  /** A version range, such as "^1.0.0". */
+  version?: string;
+  /** Set when the plugin comes from another marketplace. */
+  marketplace?: string;
 }
 
 export type ComponentType = "skill" | "agent" | "command" | "hook" | "mcp" | "lsp" | "monitor" | "bin";
