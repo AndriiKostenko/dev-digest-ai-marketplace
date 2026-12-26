@@ -140,15 +140,16 @@ The hooks affect only this plugin's agents, not your main session or other agent
 
 No agent can read `.env` files. `.env.example` is fine.
 
-A second hook checks reports and sends an incomplete one back, at most three times. A plan must cover every criterion. The
-verifier must have a row with evidence for each item. The implementer can't say `DONE` without running the configured
-checks after its last edit. The hook only reads what the agent ran and never runs your project's commands itself.
+A second hook checks reports and sends an incomplete one back, at most three times. In a spec, every mandatory
+requirement must have a criterion. A plan must cover every criterion. The verifier must have a row with evidence for
+each item. The implementer can't say `DONE` without running the configured checks after its last edit. The hook only
+reads what the agent ran and never runs your project's commands itself.
 
 ## Limits
 
 - **Nothing here looks for general bugs or security problems.** Run `/code-review` before the pull request.
 - The hooks check the text of commands and reports. They prevent mistakes and aren't a sandbox. They can't tell whether a
-  verdict is right.
+  verdict is right, or whether a spec lists every requirement.
 - Specs are written in English, because the check for acceptance criteria knows only English keywords.
 - `spec-creator` can't open Figma links. Give it screenshots.
 - A full run uses many tokens. For a small change, choose the single-agent mode or skip this flow.

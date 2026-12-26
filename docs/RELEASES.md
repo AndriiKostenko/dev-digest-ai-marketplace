@@ -77,5 +77,8 @@ Before you start:
 
 To return to the latest version, run the same commands without `#sdd-engineering--v1.0.0`.
 
-**Checked on 2026-12-26** with Claude Code 2.1.332: the commands above, in an empty project. Returning from a newer version
-of `sdd-engineering` hasn't been tested, because 1.1.0 isn't released yet.
+**Checked on 2026-12-26** with Claude Code 2.1.332, in an empty project:
+
+- The commands above, from GitHub.
+- The update from 1.0.2 to 1.1.0 and the way back to 1.0.0, from a local copy of the marketplace before 1.1.0 was released.
+  The eval `sdd-draft-spec` passed twice on the 1.0.0 files that this installed.

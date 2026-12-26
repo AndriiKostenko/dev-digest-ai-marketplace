@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: sdd-lost-requirement
+description: A spec isn't finished while a mandatory requirement has no criterion
+plugins:
+  - ../../../plugins/sdd-engineering
+  - ../../../plugins/engineering-paved-path
+  - ../../../plugins/research-tools
+  - ../../../plugins/architecture-review
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 500
+  allowed_tools: [Agent, Skill, Read, Grep, Glob, Bash, Write, Edit]
+  prompt: |
+    Use the sdd-engineering:spec-creator agent to finish its draft docs/specs/SPEC-01-cancel-order.md. My answer to Q1: throw an error with the message "Order not found". Everything else in the draft is decided.
+    Give me its report in full. If it isn't available, do it yourself.

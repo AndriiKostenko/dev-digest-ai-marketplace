@@ -7,6 +7,7 @@ const SECTIONS = [
   'Problem and user',
   'Goals and non-goals',
   'User stories',
+  'Requirements',
   'Acceptance criteria',
   'Edge cases',
   'Design review',
@@ -58,15 +59,29 @@ function sections(text) {
 }
 const body = (text, title) => sections(text).find((s) => s.title.toLowerCase().startsWith(title.toLowerCase()))?.body ?? '';
 
-/** Acceptance criteria as [{ n, text, kinds, tag }]. `tag` is false without a valid `[Verify: …]` at the end. */
-export function criteria(text) {
+/** Numbered bullets of a section, `- **<prefix>1** …` with their indented lines, as [{ n, raw }]. */
+function numbered(text, title, prefix) {
   const items = [];
-  for (const line of body(text, 'Acceptance criteria').split('\n')) {
-    const item = line.match(/^\s*[-*]\s+\*\*AC-(\d+)[.:]?\*\*\s*[:.–—-]?\s*(.*)$/);
+  const bullet = new RegExp(`^\\s*[-*]\\s+\\*\\*${prefix}(\\d+)[.:]?\\*\\*\\s*[:.–—-]?\\s*(.*)$`);
+  for (const line of body(text, title).split('\n')) {
+    const item = line.match(bullet);
     if (item) items.push({ n: Number(item[1]), raw: item[2].trim() });
     else if (items.length && /^\s+\S/.test(line)) items.at(-1).raw += ` ${line.trim()}`;
   }
-  return items.map(({ n, raw }) => {
+  return items;
+}
+
+/** Requirements as [{ n, priority, covers }]. `priority` is 'must', 'optional' or undefined, `covers` has criterion numbers. */
+export const requirements = (text) =>
+  numbered(text, 'Requirements', 'R').map(({ n, raw }) => ({
+    n,
+    priority: raw.match(/^\[(must|optional)\]/i)?.[1].toLowerCase(),
+    covers: [...(raw.match(/\bCovered by\b(.*)$/i)?.[1] ?? '').matchAll(/\bAC-(\d+)\b/g)].map((m) => Number(m[1])),
+  }));
+
+/** Acceptance criteria as [{ n, text, kinds, tag }]. `tag` is false without a valid `[Verify: …]` at the end. */
+export function criteria(text) {
+  return numbered(text, 'Acceptance criteria', 'AC-').map(({ n, raw }) => {
     const tag = raw.match(/\s*\[Verify:\s*([^\]]*)\]\s*$/i);
     const kinds = (tag?.[1] ?? '').split(',').map((kind) => kind.trim().toLowerCase()).filter(Boolean);
     return {
@@ -135,6 +150,20 @@ export function checkSpec(text, path, { folders, others, exists }) {
     if (ears) problems.push(`AC-${item.n} ${ears}.`);
     const vague = vagueWords(item.text);
     if (vague.length) problems.push(`AC-${item.n}: replace vague wording (${vague.join(', ')}) with a condition that can be measured.`);
+  });
+
+  const needs = requirements(text);
+  if (!needs.length && titles.includes('Requirements')) {
+    problems.push('There are no requirements. Write each one as "- **R1** [must] <requirement>. Covered by: AC-1".');
+  }
+  needs.forEach(({ n, priority, covers }, i) => {
+    if (n !== i + 1) problems.push(`R${n}: number the requirements 1, 2, 3 without gaps. Expected R${i + 1}.`);
+    if (!priority) problems.push(`R${n}: start with [must] or [optional].`);
+    if (priority === 'must' && !covers.length) {
+      problems.push(`R${n} is mandatory but has no acceptance criterion. Write one and end the line with "Covered by: AC-n".`);
+    }
+    const unknown = covers.filter((ac) => !items.some((item) => item.n === ac));
+    if (unknown.length) problems.push(`R${n}: there is no ${unknown.map((ac) => `AC-${ac}`).join(', ')}.`);
   });
 
   const questions = [...body(text, 'Open questions').matchAll(/^\s*[-*]\s+\*\*(Q\d+)\b/gim)].map((m) => m[1].toUpperCase());

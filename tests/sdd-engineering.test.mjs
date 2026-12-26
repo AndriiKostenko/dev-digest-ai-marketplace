@@ -72,6 +72,13 @@ test('spec: a complete draft passes', () => {
   has(DRAFT.replace('Supersedes: none', 'Supersedes: docs/specs/SPEC-00-x.md'), /existing spec/);
   has(DRAFT.replace('## Decisions', '## Choices'), /Missing sections: Decisions/);
   has(DRAFT.replace('**AC-2**', '**AC-3**'), /Expected AC-2/);
+  has(DRAFT.replace(/## Requirements[\s\S]*?(?=## Acceptance)/, ''), /Missing sections: Requirements/);
+  has(DRAFT.replace(/(## Requirements\n)[\s\S]*?(?=## Acceptance)/, '$1None.\n\n'), /There are no requirements/);
+  has(DRAFT.replace('Covered by: AC-1', 'Covered by: none'), /R1 is mandatory but has no acceptance criterion/);
+  has(DRAFT.replace('order. Covered by: AC-1', 'order, see AC-1.'), /R1 is mandatory/);
+  has(DRAFT.replace('Covered by: AC-1', 'Covered by: AC-1, AC-9'), /R1: there is no AC-9/);
+  has(DRAFT.replace('**R1** [must]', '**R1**'), /R1: start with \[must\]/);
+  has(DRAFT.replace('**R2**', '**R4**'), /Expected R2/);
   has(DRAFT.replace(' [Verify: unit]', ''), /AC-1: end with \[Verify/);
   has(DRAFT.replace('the API shall set', 'the API shall quickly set'), /vague wording \(quickly\)/);
   has(DRAFT.replace('An unknown order', '[NEEDS CLARIFICATION: Q1: status?] An unknown order'), /name a question/);

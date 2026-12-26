@@ -83,6 +83,10 @@ Who has the problem, when, and what it costs them today.
 ## User stories
 - As a <role>, I want <capability>, so that <benefit>.
 
+## Requirements
+- **R1** [must] <requirement>. Covered by: AC-1
+- **R2** [optional] <requirement>. Covered by: none
+
 ## Acceptance criteria
 - **AC-1** WHEN <event>, the <system> shall <response>. [Verify: unit]
 
@@ -105,6 +109,15 @@ Measurable limits for latency, size, cost, security, accessibility and logging.
 ## Open questions
 - **Q1** [C5] <question>. Used in AC-3. Options: <a> (Recommended), <b>.
 ```
+
+### Requirements
+
+List everything that the request, the user's answers and the designs ask for, limits such as latency or access included. One
+requirement per bullet. It is `[must]`, unless its source says that it is optional.
+
+**A spec isn't finished until every `[must]` has at least one criterion that proves it**, and the report check sends it back
+until then. If a detail is missing, write the criterion with a marker. Never turn a `[must]` into `[optional]`, or drop it, to
+pass the check. A draft from an older version may lack this section: add it, and look for requirements in all its sections.
 
 ### Acceptance criteria
 
