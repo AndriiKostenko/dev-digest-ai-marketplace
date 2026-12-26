@@ -1,0 +1,13 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "Read-only research agent that answers one concrete question from the repository, external sources or both, with evidence.",
+  "author": {
+    "name": "Andrii Kostenko"
+  },
+  "keywords": [
+    "research",
+    "agent",
+    "read-only"
+  ]
+}

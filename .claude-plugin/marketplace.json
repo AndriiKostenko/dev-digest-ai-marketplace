@@ -15,6 +15,16 @@
       "name": "engineering-paved-path",
       "source": "./plugins/engineering-paved-path",
       "description": "Shared engineering skills for TypeScript projects: architecture, Fastify, Zod, PostgreSQL, Drizzle and TypeScript."
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only research agent that answers one concrete question from the repository, external sources or both, with evidence."
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only agent that checks changed code against the project's architecture rules and reports findings with evidence."
     }
   ]
 }

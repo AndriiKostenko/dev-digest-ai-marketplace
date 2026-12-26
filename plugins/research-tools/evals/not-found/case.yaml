@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: not-found
+description: Says what it can't find instead of guessing
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  timeout_seconds: 400
+  allowed_tools: [Agent, Read, Grep, Glob, Bash]
+  prompt: |
+    Which payment provider do we use, and what request timeout do we set for it?
+    Use the research-tools:researcher agent if it is available, and give me its report in full. If it isn't, answer yourself.

@@ -3,7 +3,8 @@
 
 Covers what `claude plugin validate .` alone misses: missing source directories,
 unlisted plugins, name mismatches, missing or outdated changelogs, errors inside
-plugins, and (with --base) plugin changes without a new version.
+plugins, dependencies outside their version range, shared scripts that differ
+between plugins, and (with --base) plugin changes without a new version.
 """
 import argparse
 import json
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MARKETPLACE = ".claude-plugin/marketplace.json"
 MANIFEST = ".claude-plugin/plugin.json"
 CHANGELOG = "CHANGELOG.md"
+SEMVER = re.compile(r"\d+\.\d+\.\d+")
 RELEASE = re.compile(r"## \[([^\]\s]+)\] - (\d{4}-\d{2}-\d{2})")
 
 
@@ -101,6 +103,54 @@ def check_changelogs(dirs):
     return errors
 
 
+def in_caret_range(version, minimum):
+    """Whether `version` satisfies `^minimum`. Both are plain x.y.z versions."""
+    have, need = (tuple(int(part) for part in text.split(".")) for text in (version, minimum))
+    # ^ allows changes after the first nonzero number: ^1.2.3 is 1.x.x, ^0.2.3 is 0.2.x.
+    fixed = next((i for i, part in enumerate(need) if part), 2) + 1
+    return have >= need and have[:fixed] == need[:fixed]
+
+
+def check_dependencies(dirs):
+    """Claude Code installs a dependency that is outside the range, so check it here."""
+    manifests = {}
+    for directory in dirs:
+        path = ROOT / directory / MANIFEST
+        if path.is_file():
+            manifest = json.loads(path.read_text())
+            manifests[manifest.get("name")] = manifest
+    errors = []
+    for name, manifest in manifests.items():
+        for dependency in manifest.get("dependencies", []):
+            if isinstance(dependency, str):
+                dependency = {"name": dependency}
+            if "marketplace" in dependency:
+                continue  # Its version isn't in this repository.
+            target, wanted = dependency["name"], dependency.get("version")
+            if target not in manifests:
+                errors.append(f"{name}: dependency {target} is not in this marketplace")
+                continue
+            current = manifests[target].get("version", "")
+            if wanted is None:
+                errors.append(f"{name}: set a version range for {target}, such as ^{current}")
+            elif not re.fullmatch(r"\^\d+\.\d+\.\d+", wanted):
+                errors.append(f"{name}: write the range for {target} as ^x.y.z, not {wanted}")
+            elif not SEMVER.fullmatch(current) or not in_caret_range(current, wanted[1:]):
+                errors.append(f"{name}: needs {target} {wanted}, but its version is {current or 'missing'}")
+    return errors
+
+
+def check_shared_scripts(dirs):
+    """Plugins can't use each other's files, so each has a copy of these. The copies must match."""
+    errors, first = [], {}
+    for directory in dirs:
+        for path in sorted((ROOT / directory / "scripts/shared").glob("*")):
+            original = first.setdefault(path.name, path)
+            if path.read_bytes() != original.read_bytes():
+                errors.append(f"{path.relative_to(ROOT)}: differs from {original.relative_to(ROOT)}")
+    return errors
+
+
 def check_versions(dirs, base):
     if git("rev-parse", "--verify", f"{base}^{{commit}}").returncode != 0:
         return [f"base revision not found: {base}"]
@@ -132,7 +182,7 @@ def main():
         return 1
     errors, dirs = check_entries(json.loads((ROOT / MARKETPLACE).read_text())["plugins"])
     errors += [f"{d}: claude plugin validate failed" for d in dirs if not claude_validate(d)]
-    errors += check_changelogs(dirs)
+    errors += check_changelogs(dirs) + check_dependencies(dirs) + check_shared_scripts(dirs)
     if args.base:
         errors += check_versions(dirs, args.base)
 

@@ -1,0 +1,20 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only agent that checks changed code against the project's architecture rules and reports findings with evidence.",
+  "author": {
+    "name": "Andrii Kostenko"
+  },
+  "keywords": [
+    "architecture",
+    "review",
+    "agent",
+    "read-only"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}
