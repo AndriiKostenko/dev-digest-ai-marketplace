@@ -132,6 +132,7 @@ Deferred: <AC-n: reason> (leave this line out if nothing is deferred)
 - <boundaries crossed, multi-step writes, inputs, permissions, secrets: facts, no verdicts>
 ```
 
+- Write every path relative to the project's root, the `Spec:` line included. The report check can't find an absolute path.
 - For a technical task, write `Spec: none: technical (<reason>)`, `Covers: technical: <reason>`, and leave "AC coverage" out.
 - With several specs, write criteria as `SPEC-07/AC-1`.
 - `Anchors` is required for a step that modifies files. `Execution batches` is required for more than three steps.

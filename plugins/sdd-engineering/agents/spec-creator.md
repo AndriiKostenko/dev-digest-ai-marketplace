@@ -108,7 +108,8 @@ Measurable limits for latency, size, cost, security, accessibility and logging.
 
 ### Acceptance criteria
 
-One line per criterion, numbered 1, 2, 3, one behavior each, in one of these patterns with the keywords in capitals:
+One bullet per criterion, starting with `- **AC-1**`, `- **AC-2**` and so on, never a numbered list. One behavior each, in
+one of these patterns with the keywords in capitals:
 
 | Pattern | Form |
 | :- | :- |

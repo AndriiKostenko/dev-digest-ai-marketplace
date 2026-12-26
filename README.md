@@ -31,6 +31,7 @@ Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
 | [Contributing](CONTRIBUTING.md) | Add or change a plugin and open a pull request |
 | [Plugin guidelines](docs/PLUGIN-GUIDELINES.md) | See what a plugin must contain and the rules it follows |
 | [Releases](docs/RELEASES.md) | Choose a version, release, update or go back to an earlier version |
+| [Cost baseline](docs/COST-BASELINE.md) | See what a spec and a plan cost, and how to measure a change |
 | [Security](docs/SECURITY.md) | See what is forbidden, report a problem or handle a dangerous release |
 | [SDD plugins](docs/specs/sdd-plugins.md), [catalog site](docs/specs/catalog-site.md) | Read the specifications |
 
