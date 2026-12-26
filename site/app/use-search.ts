@@ -8,7 +8,8 @@ let loaded: Search | undefined;
 let loading: Promise<Search> | undefined;
 
 async function load() {
-  const response = await fetch(`${BASE}search.json`);
+  // Pages lets browsers reuse files for 10 minutes. After a deploy, old data would then meet a new page.
+  const response = await fetch(`${BASE}search.json`, { cache: "no-cache" });
   if (!response.ok) throw new Error(`search.json: ${response.status}`);
   return (loaded = createSearch(await response.json()));
 }
