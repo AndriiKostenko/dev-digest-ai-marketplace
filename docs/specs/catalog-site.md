@@ -438,13 +438,13 @@ If the MVP must ship sooner, move `/health/` to v1.1 and keep the counters.
 
 ## 12. Design
 
-**Status:** approved by Andrii Kostenko on 2026-12-26, including the dark-only theme and no Tallium logo.
+**Status:** approved by Andrii Kostenko on 2026-12-26, including the dark-only theme.
 
 **Mockups:** [Marketplace catalog site](https://claude.ai/artifact/BpPugZJXEsZHDwFDRkfUWc). They are private to the
 owner until shared. They show search on desktop and phone, the plugin and skill pages, What's new, catalog health and
 onboarding. The plugins in them are sample data.
 
-The look follows the Tallium Design System, adapted from slides to a website:
+The look:
 
 | Element | Rule |
 | :- | :- |
@@ -454,11 +454,9 @@ The look follows the Tallium Design System, adapted from slides to a website:
 | Type colors | One color and icon per artifact type, always next to the type's name |
 | Fonts | Roboto Bold for page titles, Inter for everything else, the system monospace font for commands |
 | Shapes | Cards 14 px, buttons and filters fully rounded, touch targets at least 44 px |
-| Theme | Dark only, because the design system has no light theme |
+| Theme | Dark only |
 
-- **DES-1.** The site doesn't use the Tallium logo. Adding it needs a decision, because the repository is public and
-  in a personal account.
-- **DES-2.** Where a mockup and this spec disagree, the spec wins.
+- **DES-1.** Where a mockup and this spec disagree, the spec wins.
 
 ## 13. Open questions
 
