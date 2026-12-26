@@ -1,6 +1,6 @@
 # Sources
 
-Read on 2026-11-29, when the original version of this skill was written for dev-digest.
+Read on 2026-11-29.
 
 | Source | Used for |
 | :- | :- |
