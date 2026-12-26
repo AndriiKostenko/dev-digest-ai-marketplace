@@ -1,0 +1,4 @@
+{
+  "example-plugin": ["приклад", "шаблон"],
+  "example-plugin/skill/hello": ["перевірка", "привітання"]
+}

@@ -2,13 +2,14 @@
 import { existsSync } from "node:fs";
 import { glob, readFile } from "node:fs/promises";
 import path from "node:path";
-import { readPlugins } from "../app/plugins.server.ts";
+import { loadCatalog } from "../catalog/load.ts";
 import { BASE } from "../site.config.ts";
 
 const SITE = "build/site";
 const errors: string[] = [];
 
-const pages = ["index.html", "404.html", ...(await readPlugins()).map(({ name }) => `plugins/${name}/index.html`)];
+const { catalog } = await loadCatalog();
+const pages = ["index.html", "404.html", "catalog.json", ...catalog.plugins.map(({ name }) => `plugins/${name}/index.html`)];
 for (const page of pages) {
   if (!existsSync(path.join(SITE, page))) errors.push(`${page}: missing`);
 }

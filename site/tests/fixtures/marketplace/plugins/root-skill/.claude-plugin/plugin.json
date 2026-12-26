@@ -1,0 +1,8 @@
+{
+  "name": "root-skill",
+  "version": "0.1.0",
+  "description": "A plugin that is a single skill, kept in the root of its folder.",
+  "author": {
+    "name": "Test Author"
+  }
+}

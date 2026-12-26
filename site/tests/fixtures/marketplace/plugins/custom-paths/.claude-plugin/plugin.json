@@ -1,0 +1,58 @@
+{
+  "name": "custom-paths",
+  "version": "2.0.0",
+  "description": "Declares every component in the manifest instead of the default folders.",
+  "author": {
+    "name": "Test Author"
+  },
+  "skills": [
+    "./extra-skills",
+    "./single-skill/"
+  ],
+  "commands": {
+    "about": {
+      "content": "Explain the plugin."
+    },
+    "deploy": {
+      "source": "./prompts/deploy.md"
+    }
+  },
+  "agents": [
+    "./team/helper.md"
+  ],
+  "hooks": [
+    "./config/hooks.json",
+    {
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "http",
+              "url": "https://hooks.example.com/stop?token=hook-secret"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mcpServers": {
+    "db": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server.js"
+      ],
+      "env": {
+        "DB_PASSWORD": "env-secret"
+      }
+    }
+  },
+  "experimental": {
+    "monitors": [
+      {
+        "name": "error-log",
+        "command": "tail -F ./logs/error.log",
+        "description": "Watches the error log"
+      }
+    ]
+  }
+}

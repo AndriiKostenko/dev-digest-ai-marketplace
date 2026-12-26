@@ -1,0 +1,12 @@
+{
+  "name": "code-quality",
+  "version": "1.4.0",
+  "description": "Code review, tests and commit checks for everyday development.",
+  "author": {
+    "name": "Test Author"
+  },
+  "keywords": [
+    "review",
+    "lint"
+  ]
+}

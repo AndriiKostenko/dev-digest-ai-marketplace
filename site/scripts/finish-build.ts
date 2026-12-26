@@ -2,11 +2,13 @@
  * Turns React Router's output into the folder that GitHub Pages serves, build/site:
  * - puts the pages, which React Router writes under the base path, next to the assets;
  * - adds a Content Security Policy to every page, because Pages can't send headers;
- * - creates 404.html, which Pages shows for unknown addresses.
+ * - creates 404.html, which Pages shows for unknown addresses;
+ * - writes catalog.json.
  */
 import { createHash } from "node:crypto";
 import { cp, glob, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { loadCatalog } from "../catalog/load.ts";
 import { BASE } from "../site.config.ts";
 
 const CLIENT = "build/client";
@@ -45,4 +47,7 @@ await writeFile(`${SITE}/404.html`, notFound.replace(SCRIPT, "").replace(/<link\
 for await (const file of glob(`${SITE}/**/*.html`)) {
   await writeFile(file, addPolicy(await readFile(file, "utf8")));
 }
+const { catalog, warnings } = await loadCatalog();
+await writeFile(`${SITE}/catalog.json`, `${JSON.stringify(catalog, null, 2)}\n`);
+for (const warning of warnings) console.warn(`WARNING: ${warning}`);
 console.log(`Site is ready in ${SITE}`);

@@ -1,0 +1,74 @@
+{
+  "name": "test-marketplace",
+  "owner": {
+    "name": "Test Author"
+  },
+  "plugins": [
+    {
+      "name": "code-quality",
+      "source": "./plugins/code-quality",
+      "category": "development",
+      "tags": [
+        "quality",
+        "review"
+      ]
+    },
+    {
+      "name": "docs-kit",
+      "source": "./plugins/docs-kit"
+    },
+    {
+      "name": "qa-kit",
+      "source": "./plugins/qa-kit"
+    },
+    {
+      "name": "jira-flow",
+      "source": "./plugins/jira-flow"
+    },
+    {
+      "name": "custom-paths",
+      "source": "./plugins/custom-paths"
+    },
+    {
+      "name": "language-tools",
+      "source": "./plugins/language-tools"
+    },
+    {
+      "name": "root-skill",
+      "source": "./plugins/root-skill"
+    },
+    {
+      "name": "unsafe-text",
+      "source": "./plugins/unsafe-text"
+    },
+    {
+      "name": "entry-only",
+      "source": "./plugins/entry-only",
+      "version": "3.0.0",
+      "description": "Has no manifest, so its marketplace entry describes everything.",
+      "commands": "./tools/lint.md",
+      "mcpServers": {
+        "search": {
+          "command": "search-server"
+        }
+      }
+    },
+    {
+      "name": "remote-tools",
+      "source": {
+        "source": "github",
+        "repo": "example/remote-tools"
+      },
+      "description": "Lives in another repository.",
+      "version": "1.2.3",
+      "keywords": [
+        "remote"
+      ]
+    }
+  ],
+  "renames": {
+    "docs": "docs-tools",
+    "docs-tools": "docs-kit",
+    "legacy": null
+  }
+}

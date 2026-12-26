@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
+import { loadCatalog } from "../../catalog/load.ts";
 import { REPO } from "../../site.config.ts";
-import { readPlugins } from "../plugins.server.ts";
 import type { Route } from "./+types/plugin";
 
 export const meta: Route.MetaFunction = ({ loaderData }) => [
@@ -10,9 +10,11 @@ export const meta: Route.MetaFunction = ({ loaderData }) => [
 ];
 
 export async function loader({ params }: Route.LoaderArgs) {
-  const plugin = (await readPlugins()).find(({ name }) => name === params.name);
+  const { catalog } = await loadCatalog();
+  const plugin = catalog.plugins.find(({ name }) => name === params.name);
   if (!plugin) throw new Response("Not found", { status: 404 });
-  return { plugin };
+  const { name, description, version } = plugin;
+  return { plugin: { name, description, version } };
 }
 
 export default function PluginPage({ loaderData: { plugin } }: Route.ComponentProps) {

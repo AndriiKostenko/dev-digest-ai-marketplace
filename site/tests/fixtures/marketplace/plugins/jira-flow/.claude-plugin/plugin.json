@@ -1,0 +1,8 @@
+{
+  "name": "jira-flow",
+  "version": "0.3.0",
+  "description": "Time logging and issue updates in Jira.",
+  "author": {
+    "name": "Test Author"
+  }
+}
