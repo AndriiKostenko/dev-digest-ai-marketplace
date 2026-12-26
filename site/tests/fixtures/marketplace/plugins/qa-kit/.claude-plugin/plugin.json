@@ -4,5 +4,20 @@
   "description": "Test plans and bug reports for QA engineers.",
   "author": {
     "name": "Test Author"
-  }
+  },
+  "engines": {
+    "claude-code": ">=2.1.110"
+  },
+  "dependencies": [
+    "docs-kit",
+    {
+      "name": "code-quality",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "shared-tools",
+      "version": "~2.1.0",
+      "marketplace": "other-marketplace"
+    }
+  ]
 }

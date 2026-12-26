@@ -215,7 +215,7 @@ other three READMEs are short: contents, usage, limits.
   ]
   ```
 
-- **REL-4.** Each plugin has a `CHANGELOG.md` in the format the [root README](../../README.md#rules) requires.
+- **REL-4.** Each plugin has a `CHANGELOG.md` in the format the [plugin guidelines](../PLUGIN-GUIDELINES.md#changelog) require.
 - **REL-5.** After the merge, tag each release with `claude plugin tag plugins/<name> --push`, for example
   `sdd-engineering--v1.0.0`. Claude Code uses these tags to resolve version ranges.
 - **REL-6.** `validate.py` must also fail when a dependency isn't in the marketplace or its current version is outside

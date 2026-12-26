@@ -23,8 +23,13 @@ export async function loader({ params }: Route.LoaderArgs) {
     return { formerName: params.name, currentName: catalog.renames[params.name] };
   }
 
-  const { name, displayName, description, version, author, keywords, sourceUrl, folder } = plugin;
-  const shared = { marketplace: catalog.marketplace.name, name, displayName, description, version, author, keywords, sourceUrl };
+  const { name, displayName, description, version, author, claudeCode, keywords, sourceUrl, folder } = plugin;
+  const dependencies = plugin.dependencies.map((dependency) => ({
+    ...dependency,
+    hasPage: !dependency.marketplace && catalog.plugins.some((other) => other.name === dependency.name),
+  }));
+  const marketplace = catalog.marketplace.name;
+  const shared = { marketplace, name, displayName, description, version, author, claudeCode, dependencies, keywords, sourceUrl };
   if (folder === undefined || !plugin.footprint) return { plugin: { ...shared, contents: null } };
 
   const location = { repo: catalog.marketplace.repo, commit: catalog.commit, folder };
@@ -116,6 +121,19 @@ export default function PluginPage({ loaderData }: Route.ComponentProps) {
         <aside>
           <dl className="card">
             {plugin.author && <Fact label="Author">{plugin.author}</Fact>}
+            {plugin.claudeCode && <Fact label="Claude Code version">{plugin.claudeCode}</Fact>}
+            {plugin.dependencies.length > 0 && (
+              <Fact label="Also installs">
+                <ul className="dependencies">
+                  {plugin.dependencies.map(({ name, version, marketplace, hasPage }) => (
+                    <li key={`${name}@${marketplace}`}>
+                      {hasPage ? <Link to={`/plugins/${name}/`}>{name}</Link> : name} {version}
+                      {marketplace && ` from ${marketplace}`}
+                    </li>
+                  ))}
+                </ul>
+              </Fact>
+            )}
             {plugin.keywords.length > 0 && <Fact label="Keywords">{plugin.keywords.join(", ")}</Fact>}
             {plugin.sourceUrl && (
               <Fact label="Source">

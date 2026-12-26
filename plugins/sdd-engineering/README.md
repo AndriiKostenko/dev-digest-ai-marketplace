@@ -8,8 +8,8 @@ claude plugin install sdd-engineering@dev-digest-ai-marketplace
 ```
 
 This also installs [engineering-paved-path](../engineering-paved-path) (shared skills), [research-tools](../research-tools)
-(the researcher) and [architecture-review](../architecture-review) (the architecture reviewer). The hooks need Node.js 18 or
-later.
+(the researcher) and [architecture-review](../architecture-review) (the architecture reviewer). It needs Claude Code 2.1.110
+and Node.js 18, or later versions. See [Compatibility](COMPATIBILITY.md).
 
 ## How it works together
 

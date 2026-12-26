@@ -1,6 +1,6 @@
 {
   "name": "sdd-engineering",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Spec-driven development: agents and skills that take a feature from a request to code verified against every acceptance criterion.",
   "author": {
     "name": "Andrii Kostenko"
@@ -12,6 +12,9 @@
     "agents",
     "verification"
   ],
+  "engines": {
+    "claude-code": ">=2.1.110"
+  },
   "dependencies": [
     {
       "name": "engineering-paved-path",

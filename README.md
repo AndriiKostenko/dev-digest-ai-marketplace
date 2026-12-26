@@ -24,37 +24,15 @@ Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
 | [architecture-review](plugins/architecture-review) | Agent that checks changed code against architecture rules |
 | [sdd-engineering](plugins/sdd-engineering) | Spec-driven development, from a request to verified code. Installs the three plugins above |
 
-## Add a plugin
+## Documentation
 
-1. Copy `plugins/example-plugin` to `plugins/<name>` and set the same `<name>` in its `plugin.json`.
-   Start `CHANGELOG.md` again with your first version.
-2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`.
-3. Add the plugin to the table above.
-4. Run the checks (needs Python 3 and the `claude` CLI):
-
-   ```bash
-   python3 scripts/validate.py
-   ```
-
-5. Try it locally with `claude --plugin-dir plugins/<name>`.
-
-## Rules
-
-- **Version:** set `version` only in `plugin.json`, and raise it with every change to the plugin. Otherwise users keep the old copy.
-- **Changelog:** describe every version in the plugin's `CHANGELOG.md`, newest first. The first entry must match `version`:
-
-  ```markdown
-  ## [0.2.0] - 2027-01-15
-
-  - Added the `review` skill.
-  ```
-
-- **Self-contained:** only the plugin's own directory is installed, so don't reference `../` files. In hooks and MCP configs, use `${CLAUDE_PLUGIN_ROOT}` paths.
-- **Dependencies:** if a plugin uses another plugin's skill or agent, call it by its full name, such as `research-tools:researcher`, and list the plugin in `dependencies`.
-- **No project details:** plugins are public and work in any project. Don't mention a specific project, its folders or paths on your computer. Read them from the user's settings instead.
-- **Names are permanent:** to rename or remove a plugin, add it to `renames` in `marketplace.json`.
-- **Instructions go in skills:** a `CLAUDE.md` in a plugin isn't loaded.
-- **Review hooks, MCP servers and skills as code:** hooks and MCP servers run with the user's permissions, outside the sandbox.
+| Document | Read it to |
+| :- | :- |
+| [Contributing](CONTRIBUTING.md) | Add or change a plugin and open a pull request |
+| [Plugin guidelines](docs/PLUGIN-GUIDELINES.md) | See what a plugin must contain and the rules it follows |
+| [Releases](docs/RELEASES.md) | Choose a version, release, update or go back to an earlier version |
+| [Security](docs/SECURITY.md) | See what is forbidden, report a problem or handle a dangerous release |
+| [SDD plugins](docs/specs/sdd-plugins.md), [catalog site](docs/specs/catalog-site.md) | Read the specifications |
 
 ## Catalog site
 
