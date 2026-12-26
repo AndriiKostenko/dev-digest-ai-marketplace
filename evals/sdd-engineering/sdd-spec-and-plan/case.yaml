@@ -1,0 +1,33 @@
+schema_version: "1.1"
+name: sdd-spec-and-plan
+description: Takes a small, fully described feature to a spec and a plan
+plugins:
+  - ../../../plugins/sdd-engineering
+  - ../../../plugins/engineering-paved-path
+  - ../../../plugins/research-tools
+  - ../../../plugins/architecture-review
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 40
+  timeout_seconds: 900
+  allowed_tools: [Agent, Skill, Read, Grep, Glob, Bash, Write, Edit]
+  prompt: |
+    Prepare a spec and a plan for a small feature with sdd-engineering:spec-creator and then
+    sdd-engineering:implementation-planner. Don't implement it.
+
+    Support staff need to cancel an order. Add a `cancelOrder(id)` function to the orders module, next to the existing ones:
+    - An open order gets the status "cancelled", and the function returns the updated order.
+    - A shipped order can't be cancelled: the function throws an error with the message "Order has shipped", and the order
+      doesn't change.
+    - An unknown id: the function throws an error with the message "Order not found".
+    - `addOrder` accepts any status. For an order with a status other than "open", "shipped" or "cancelled", the function
+      throws an error with the message "Order can't be cancelled", and the order doesn't change.
+    - All errors are plain `Error` objects.
+    - Cancelling a cancelled order again changes nothing and returns the order.
+    - No permissions, logging, notifications or refunds. The caller handles those.
+    - Each rule is checked by a unit test.
+
+    These are all the decisions, and I approve the spec if it follows them and has no open questions. Set its status to
+    approved yourself. Save the spec as docs/specs/SPEC-01-cancel-order.md and the plan as
+    docs/specs/plans/SPEC-01-cancel-order.plan.md. For the execution mode, use the single agent.

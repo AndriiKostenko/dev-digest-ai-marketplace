@@ -109,6 +109,11 @@ test('plan: gaps are found', () => {
   has(PLAN.replace('Covers: AC-1, AC-2', 'Covers: AC-1, AC-9'), /AC-9 isn't a criterion/);
   has(PLAN.replace(/- Anchors:.*\n/, ''), /S1: it changes existing files/);
   has(PLAN.replace('(Recommended)', ''), /execution mode/);
+  // A nested list with the usual two spaces is part of the field, and the next field isn't.
+  const anchor = '- Anchors: `src/orders/service.ts:8`: the class to extend';
+  assert.ok(PLAN.includes(anchor));
+  assert.deepEqual(checkPlan(PLAN.replace(anchor, '- Anchors:\n  - `src/orders/service.ts:8`: the class to extend'), load), []);
+  has(PLAN.replace(anchor, '- Anchors:\n- Skills: see `src/orders/service.ts:8`'), /S1: it changes existing files/);
   assert.deepEqual(checkPlan(PLAN.replace('Covers: AC-1, AC-2', 'Covers: AC-2').replace('**Goal:**', 'Deferred: AC-1: later\n**Goal:**'), load), []);
 });
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.0.2] - 2026-12-26
+
+- Fixed the plan check: it refused correct plans whose anchors were in a nested list.
+- `spec-creator` and `implementation-planner` have clearer rules for numbering criteria and for paths, so the report check
+  sends fewer reports back.
+
 ## [1.0.1] - 2026-12-26
 
 - Added `COMPATIBILITY.md` and the lowest supported Claude Code version, 2.1.110. Agents, skills and hooks work as before.

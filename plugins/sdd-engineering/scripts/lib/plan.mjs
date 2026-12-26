@@ -24,7 +24,9 @@ export function planSteps(plan) {
   }
   return steps;
 }
-const field = (step, name) => step.body.match(new RegExp(`^\\s*[-*]\\s*\\**${name}\\**:\\**[ \\t]*(.*(?:\\n\\s{4,}\\S.*)*)`, 'im'))?.[1] ?? '';
+/** A step's field, with the lines below it that are indented more, such as a nested list. */
+const field = (step, name) =>
+  step.body.match(new RegExp(`^([ \\t]*)[-*][ \\t]*\\**${name}\\**:\\**[ \\t]*(.*(?:\\n\\1[ \\t]+\\S.*)*)`, 'im'))?.[2] ?? '';
 
 /** Rows of "Execution batches" as [{ id, steps, packages, after, parallel }]. */
 export function planBatches(plan) {
