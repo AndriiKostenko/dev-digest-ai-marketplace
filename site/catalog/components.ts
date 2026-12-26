@@ -10,7 +10,7 @@ export interface Declaration {
   file: string;
 }
 
-type Found = Omit<Component, "id" | "aliases" | "sourceUrl"> & { file: string };
+type Found = Omit<Component, "id" | "aliases" | "sourceUrl">;
 
 const TYPE_ORDER: ComponentType[] = ["skill", "agent", "command", "hook", "mcp", "lsp", "monitor", "bin"];
 const SCRIPT = /\.(sh|bash|zsh|fish|ps1|bat|cmd|py|rb|pl|php|js|mjs|cjs|ts|mts|cts)$/i;

@@ -19,6 +19,8 @@ export interface Plugin {
   /** External plugins live in another place, so only their marketplace entry is known. */
   sourceKind: "local" | "external";
   sourceUrl?: string;
+  /** Relative to the repository. Local plugins only. */
+  folder?: string;
   files: string[];
   readme?: string;
   components: Component[];
@@ -44,6 +46,8 @@ export interface Component {
   body?: string;
   /** Other Markdown files in a skill's folder. */
   docs?: { path: string; text: string }[];
+  /** Relative to the plugin, or the marketplace file. */
+  file: string;
   sourceUrl: string;
 }
 

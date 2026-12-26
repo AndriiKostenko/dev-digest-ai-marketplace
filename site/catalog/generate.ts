@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { CHANGELOG, readReleases } from "./changelog.ts";
 import { type Declaration, MANIFEST, readComponents } from "./components.ts";
+import { fileUrl } from "./links.ts";
 import { asArray, isObject, type Json, MARKETPLACE, PluginFiles, Report, text } from "./source.ts";
 import type { Catalog, Component, Plugin } from "./types.ts";
 
@@ -113,20 +114,20 @@ export async function generateCatalog(options: Options): Promise<{ catalog: Cata
     if (hasManifest) declarations.unshift({ data: manifest, file: MANIFEST });
     const { found, footprint } = readComponents(files, declarations);
 
-    const link = (file: string) =>
-      `https://github.com/${repo}/blob/${commit}/${encodeURI(file === MARKETPLACE ? file : `${folder}/${file}`)}`;
     const ids = new Set<string>();
-    const components = found.map(({ file, ...component }): Component => {
+    const components = found.map((component): Component => {
+      const { file } = component;
       const id = `${name}/${component.type}/${component.name.replace(/[^\w.-]+/g, "-")}`;
       if (ids.has(id)) files.error(file, `two artifacts have the same address: ${id}`);
       ids.add(id);
-      return { id, ...component, aliases: takeAliases(id), sourceUrl: link(file) };
+      return { id, ...component, aliases: takeAliases(id), sourceUrl: fileUrl({ repo, commit, folder }, file) };
     });
 
     const plugin: Plugin = {
       ...describe(name, entry, manifest),
       sourceKind: "local",
       sourceUrl: `https://github.com/${repo}/tree/${commit}/${encodeURI(folder)}`,
+      folder,
       files: files.list,
       readme: files.read("README.md"),
       components,

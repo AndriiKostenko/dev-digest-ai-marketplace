@@ -6,6 +6,7 @@
   --line: rgb(255 255 255 / 10%);
   --text: #f5f5f7;
   --text-soft: rgb(255 255 255 / 72%);
+  --text-muted: #9a9aa3;
   --link: #ffa033;
   --radius: 14px;
 }
@@ -81,6 +82,89 @@ a {
   font-size: 18px;
 }
 
+.note {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+
+code,
+pre {
+  font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+code {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* Titles */
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 16px;
+  color: var(--text-soft);
+}
+
+.component-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  color: var(--text-soft);
+}
+
+.title h1,
+.component-title h1 {
+  color: var(--text);
+}
+
+.component-title h1 {
+  margin-bottom: 6px;
+}
+
+/* Artifact types */
+
+.type-plugin { --type: #ffa033; }
+.type-skill { --type: #6fa8ff; }
+.type-agent { --type: #b09aff; }
+.type-command { --type: #4fd394; }
+.type-hook { --type: #ff86a8; }
+.type-mcp { --type: #3fd6c4; }
+.type-lsp { --type: #8fd0ff; }
+.type-monitor { --type: #f0c35e; }
+.type-bin { --type: #c7c7ce; }
+
+.type-label {
+  color: var(--type);
+  font-size: 14px;
+}
+
+.type-icon {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 7%);
+  color: var(--type);
+}
+
+/* Cards */
+
+.card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.card > p {
+  margin: 8px 0 0;
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
@@ -90,16 +174,47 @@ a {
   list-style: none;
 }
 
-.card {
-  padding: 24px;
-  border: 1px solid var(--line);
+.cards.small {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+
+.small .card {
+  padding: 0;
+}
+
+.small .card a {
+  display: flex;
+  gap: 14px;
+  height: 100%;
+  padding: 20px;
   border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.small .card a:hover {
   background: var(--card);
 }
 
-.card p {
-  margin: 8px 0 0;
+.small .card a > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
+
+.small strong,
+.small .type-label,
+.small .description {
+  display: block;
+}
+
+.small .description {
+  margin-top: 6px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+/* Install commands */
 
 .command {
   display: flex;
@@ -115,17 +230,231 @@ a {
 .command code {
   flex: 1 1 280px;
   min-width: 0;
-  font: 15px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.install details {
+  margin-top: 4px;
+}
+
+.install details .command {
+  margin-bottom: 8px;
+}
+
+summary {
+  width: fit-content;
+  padding-block: 10px;
+  color: var(--text-muted);
+  font-size: 15px;
+  cursor: pointer;
 }
 
 button {
   min-height: 44px;
   padding: 0 18px;
-  border: 0;
+  border: 1px solid rgb(255 255 255 / 20%);
   border-radius: 999px;
-  background: #ff8200;
-  color: #1b1206;
+  background: transparent;
+  color: var(--text);
   font: 600 15px "Inter Variable", Arial, sans-serif;
   cursor: pointer;
+}
+
+button.primary {
+  border: 0;
+  background: #ff8200;
+  color: #1b1206;
+}
+
+/* Page columns */
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.main-column {
+  display: flex;
+  flex: 999 1 560px;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+aside {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+section > h2 {
+  margin-bottom: 14px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+dl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+dt {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.files {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.files a {
+  display: block;
+  padding-block: 4px;
+  font: 14px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.release + .release {
+  margin-top: 16px;
+}
+
+.release time {
+  color: var(--text-muted);
+}
+
+/* What runs on your machine */
+
+.footprint {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.footprint > p {
+  margin: 0;
+}
+
+.footprint > .nothing {
+  margin-top: 16px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.footprint-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.footprint-group h3 {
+  flex: 0 0 120px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.footprint-group ul {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footprint-group li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.footprint-group li > span {
+  flex: 1 1 260px;
+  min-width: 0;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.footprint-group a {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* Text from plugins */
+
+.markdown {
+  max-width: 70ch;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown :is(h3, h4, h5, h6) {
+  margin: 24px 0 8px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.markdown :is(ul, ol) {
+  padding-left: 22px;
+}
+
+.markdown pre,
+.markdown .table {
+  overflow-x: auto;
+}
+
+.markdown pre {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.markdown pre code {
+  overflow-wrap: normal;
+}
+
+.markdown table {
+  border-collapse: collapse;
+}
+
+.markdown :is(th, td) {
+  padding: 8px 16px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown .align-right {
+  text-align: right;
+}
+
+.markdown .align-center {
+  text-align: center;
 }
