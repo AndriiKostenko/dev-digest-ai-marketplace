@@ -183,6 +183,7 @@ The search index is a separate file, loaded after the page is shown.
 | Name | 10 |
 | Keywords and aliases | 6 |
 | Description | 4 |
+| Parent plugin | 1 |
 | Body: `SKILL.md`, other Markdown in the skill's folder, agent and command text, plugin README | 1 |
 
 The weights are starting values, to be tuned against the test queries. Scripts are listed by file name, but their code
@@ -190,11 +191,12 @@ isn't indexed.
 
 **How a query is processed**
 
-1. Convert to lowercase, unify apostrophes (`'`, `’`, `ʼ`), and split into words.
+1. Convert to lowercase, drop apostrophes (`'`, `’`, `ʼ`), and split into words.
 2. Remove filler words in English and Ukrainian ("I need", "for", "мені треба", "для").
 3. If a word names a type ("skill", "скіл", "agent", "агент"), turn the first such word into a type filter.
 4. Add synonyms.
-5. Match any remaining word, allowing prefixes and typos. Artifacts that match more of the words rank higher.
+5. Match any remaining word, allowing prefixes. Typos are allowed only for a word that matches nothing otherwise.
+   Artifacts that match more of the words rank higher.
 
 **Requirements**
 
@@ -205,13 +207,15 @@ isn't indexed.
 - **SRCH-4.** An empty query lists all plugins alphabetically.
 - **SRCH-5.** A card shows the type, name, description, parent plugin, a text fragment with the match highlighted, and
   a button that copies the install command.
-- **SRCH-6.** The query and filters are kept in the URL (`/?q=review&type=skill`), so a link reproduces the results.
+- **SRCH-6.** The query and filters are kept in the URL (`/#q=review&type=skill`), so a link reproduces the results. They
+  come after `#`, because browsers send anything after `?` to the server, which would break SRCH-7.
 - **SRCH-7.** Search text never leaves the browser, unless the user opens a missing-artifact request.
 
 **Ukrainian queries.** Artifacts are written in English, so a Ukrainian query matches nothing without help. Two files
 provide it:
 
-- `site/search/synonyms.json`: general terms. Keys are word beginnings, so one key covers the word's other forms.
+- `site/search/synonyms.json`: general terms. Ukrainian keys are word beginnings, so one key covers the word's
+  other forms. English keys are whole words, so that `pr` doesn't match `project`.
   `{ "рев'ю": ["review"], "тест": ["test"] }`
 - `site/search/aliases.json`: extra words for one artifact.
   `{ "example-plugin/skill/hello": ["перевірка", "привітання"] }`

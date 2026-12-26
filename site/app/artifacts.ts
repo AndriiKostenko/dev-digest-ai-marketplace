@@ -1,7 +1,8 @@
-import type { ComponentType } from "../catalog/types.ts";
+import type { ArtifactType } from "../search/documents.ts";
+import { REPO } from "../site.config.ts";
 
 /** Label and icon (an SVG path in a 24 × 24 box) of each artifact type. The colors are in styles.css. */
-export const TYPES: Record<ComponentType | "plugin", { label: string; icon: string }> = {
+export const TYPES: Record<ArtifactType, { label: string; icon: string }> = {
   plugin: { label: "Plugin", icon: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9" },
   skill: { label: "Skill", icon: "M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z" },
   agent: { label: "Agent", icon: "M5 9h14v10H5zM12 5v4M9 13v2M15 13v2M2 13v3M22 13v3" },
@@ -12,6 +13,8 @@ export const TYPES: Record<ComponentType | "plugin", { label: string; icon: stri
   monitor: { label: "Monitor", icon: "M2 12h5l3-7 4 14 3-7h5" },
   bin: { label: "Executable", icon: "M4 5h16v14H4zM8 10l2.5 2L8 14M13 15h3" },
 };
+
+export const installCommand = (plugin: string) => `claude plugin install ${plugin} --marketplace ${REPO}`;
 
 const DATE = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
