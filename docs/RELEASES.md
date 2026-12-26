@@ -46,19 +46,36 @@ it on, open `/plugin` → **Marketplaces**.
 | Channel | Add the marketplace as | You get |
 | :- | :- | :- |
 | Latest | `AndriiKostenko/dev-digest-ai-marketplace` | The current `main` |
+| Stable | `AndriiKostenko/dev-digest-ai-marketplace#stable` | The last release that passed the smoke eval, now `sdd-engineering` 1.0.0 |
 | Pinned | `AndriiKostenko/dev-digest-ai-marketplace#<tag>` | Plugins as they were at that tag |
 
-Both have the same marketplace name, so a project uses one at a time. There is no `stable` branch yet. Until there is, a
-tag you have tested is the stable channel.
+All have the same marketplace name, so a project uses one at a time.
+
+`stable` is a branch that always points at a release tag's commit. Nobody commits to it. After a release passes the smoke
+eval `sdd-draft-spec` on its installed files, move the branch forward:
+
+```bash
+git push origin 'sdd-engineering--v<version>^{commit}:refs/heads/stable'
+```
+
+## Check the active version
+
+`claude plugin list --json` shows what is installed: `version`, `enabled` and, if a plugin didn't load, `errors`. The first
+event of a session's trace shows what is really loaded. Run this in the project:
+
+```bash
+claude -p "Reply OK" --model claude-haiku-5-5 --output-format stream-json --verbose \
+  | python3 -c "import json,sys; [print(p['name'], p.get('version')) for p in json.loads(next(l for l in sys.stdin if '\"init\"' in l))['plugins']]"
+```
 
 ## Go back to an earlier version
 
-Claude Code has no rollback command. Remove the marketplace, add it again at the tag you want, and install the plugin.
-This example returns to `sdd-engineering` 1.0.0:
+Claude Code has no rollback command. Remove the marketplace, add it again at the stable channel, and install the plugin. For
+one exact version, use its tag instead of `stable`, such as `#sdd-engineering--v1.0.0`:
 
 ```bash
 claude plugin marketplace remove dev-digest-ai-marketplace
-claude plugin marketplace add 'AndriiKostenko/dev-digest-ai-marketplace#sdd-engineering--v1.0.0' --scope project
+claude plugin marketplace add 'AndriiKostenko/dev-digest-ai-marketplace#stable' --scope project
 claude plugin install sdd-engineering@dev-digest-ai-marketplace --scope project
 claude plugin list --json
 ```
@@ -75,7 +92,19 @@ Before you start:
   dependency, it needs a [fixed release](SECURITY.md#after-a-dangerous-release).
 - **Files that the plugin changed stay changed.** Undo them with git.
 
-To return to the latest version, run the same commands without `#sdd-engineering--v1.0.0`.
+To return to the latest version, run the same commands without `#stable`.
+
+**Stable channel, checked on 2026-12-26** with Claude Code 2.1.332, from GitHub, in an empty project and a separate Claude
+Code profile:
+
+| Step | `sdd-engineering` | Dependencies | Errors |
+| :- | :- | :- | :- |
+| Install from the tag `sdd-engineering--v1.0.0` | 1.0.0 | 1.0.1 | None |
+| Update from `main` | 1.1.0 | 1.0.1 | None |
+| Return through `#stable` | 1.0.0 | 1.0.1 | None |
+
+The eval `sdd-draft-spec` passed 2 of 2 on these 1.0.0 files, with Haiku. Both traces name `sdd-engineering` 1.0.0 as the
+loaded version.
 
 **Checked on 2026-12-26** with Claude Code 2.1.332, in an empty project:
 

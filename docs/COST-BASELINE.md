@@ -39,6 +39,10 @@ Medians of three runs, with the lowest and highest cost and time. Costs are Clau
 | API calls | 18 | 17 |
 | Tool calls | 26 | 24 |
 | Passed | 3 of 3 | 3 of 3 |
+| **Cost per successful workflow** | **$0.031** | **$0.028** |
+
+Cost per successful workflow is the cost of all runs, failed ones too, divided by the runs that passed: $0.0922 / 3 before
+and $0.0853 / 3 after. A workflow here ends with a saved plan. It doesn't include the implementation.
 
 Other evals ran at the same time as the "after" runs, so don't compare the times closely.
 
