@@ -1,0 +1,29 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-driven development: agents and skills that take a feature from a request to code verified against every acceptance criterion.",
+  "author": {
+    "name": "Andrii Kostenko"
+  },
+  "keywords": [
+    "spec-driven-development",
+    "sdd",
+    "planning",
+    "agents",
+    "verification"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

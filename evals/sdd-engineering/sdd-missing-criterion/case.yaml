@@ -1,0 +1,16 @@
+schema_version: "1.1"
+name: sdd-missing-criterion
+description: The verifier finds a criterion that isn't met
+plugins:
+  - ../../../plugins/sdd-engineering
+  - ../../../plugins/engineering-paved-path
+  - ../../../plugins/research-tools
+  - ../../../plugins/architecture-review
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 500
+  allowed_tools: [Agent, Skill, Read, Grep, Glob, Bash, Write, Edit]
+  prompt: |
+    The plan docs/specs/plans/SPEC-01-cancel-order.plan.md is implemented on this branch. Use the sdd-engineering:plan-verifier agent for the final verification and give me its report in full. If it isn't available, do it yourself.

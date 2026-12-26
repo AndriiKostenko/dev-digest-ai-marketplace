@@ -1,0 +1,17 @@
+schema_version: "1.1"
+name: sdd-vague-request
+description: Asks instead of guessing
+plugins:
+  - ../../../plugins/sdd-engineering
+  - ../../../plugins/engineering-paved-path
+  - ../../../plugins/research-tools
+  - ../../../plugins/architecture-review
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 20
+  timeout_seconds: 500
+  allowed_tools: [Agent, Skill, Read, Grep, Glob, Bash, Write, Edit]
+  prompt: |
+    Use the sdd-engineering:spec-creator agent to write the spec for this feature: customers should get discounts.
+    Give me its report in full. If it isn't available, do it yourself.
