@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-26
+
+- Specs have a new section, "Requirements". `spec-creator` can't finish a spec until every mandatory requirement has an
+  acceptance criterion.
+- Approved specs without the section still work. When `spec-creator` continues an older draft, it adds the section.
+
 ## [1.0.2] - 2026-12-26
 
 - Fixed the plan check: it refused correct plans whose anchors were in a nested list.
