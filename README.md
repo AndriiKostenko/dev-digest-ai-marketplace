@@ -18,6 +18,7 @@ Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
 | Plugin | Description |
 | :- | :- |
 | [example-plugin](plugins/example-plugin) | Starter plugin with one skill |
+| [engineering-paved-path](plugins/engineering-paved-path) | Shared engineering skills for TypeScript projects |
 
 ## Add a plugin
 
