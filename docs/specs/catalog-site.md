@@ -264,8 +264,8 @@ that doesn't exist fails the build.
 - **REQ-2.** The link opens a GitHub issue form with the user's query filled in. The user reviews and submits it on
   GitHub.
 - **REQ-3.** Text next to the button says that the issue is public and must not contain client information.
-- **REQ-4.** The form is `.github/ISSUE_TEMPLATE/missing-artifact.yml`. The form sets the label, because labels in a
-  link need repository permissions.
+- **REQ-4.** The form is `.github/ISSUE_TEMPLATE/missing-artifact.yml`. The form sets the existing `enhancement`
+  label, because labels in a link need repository permissions.
 
 ### 5.5 What's new
 

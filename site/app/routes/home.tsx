@@ -1,8 +1,13 @@
 import { useMemo, useRef } from "react";
+import { Link } from "react-router";
+import { loadCatalog } from "../../catalog/load.ts";
+import { listReleases } from "../../catalog/releases.ts";
 import { loadSearchData } from "../../catalog/search-data.ts";
-import type { ArtifactType } from "../../search/documents.ts";
+import { type ArtifactType, plainText } from "../../search/documents.ts";
 import type { Filter } from "../../search/engine.ts";
-import { TYPES } from "../artifacts.ts";
+import { formatDate, TYPES } from "../artifacts.ts";
+import { Filters } from "../components/filters.tsx";
+import { RequestLink } from "../components/request-link.tsx";
 import { ResultCard } from "../components/result-card.tsx";
 import { useHashState } from "../use-hash-state.ts";
 import { useSearch } from "../use-search.ts";
@@ -14,16 +19,27 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 const TYPE_ORDER = Object.keys(TYPES) as ArtifactType[];
+const STATS = ["plugin", "skill", "agent"] as const;
+const LATEST_RELEASES = 3;
 
 export async function loader() {
+  const { catalog } = await loadCatalog();
   const { documents } = await loadSearchData();
+  const count = (type: ArtifactType) => documents.filter((document) => document.type === type).length;
   return {
     // The rest is in search.json. Plugins are here so that the page shows them before that file loads.
     plugins: documents
       .filter(({ type }) => type === "plugin")
       .map(({ keywords, body, ...artifact }) => artifact)
       .sort((a, b) => a.name.localeCompare(b.name, "en")),
-    types: TYPE_ORDER.filter((item) => documents.some(({ type }) => type === item)),
+    types: TYPE_ORDER.filter(count),
+    stats: STATS.map((type) => ({ type, count: count(type) })),
+    latest: listReleases(catalog)
+      .slice(0, LATEST_RELEASES)
+      .map(({ plugin, version, date }) => {
+        const release = catalog.plugins.find(({ name }) => name === plugin)?.releases.find((item) => item.version === version);
+        return { plugin, version, date, notes: plainText(release?.notes ?? "") };
+      }),
   };
 }
 
@@ -32,7 +48,7 @@ const plural = (type: ArtifactType) => `${TYPES[type].label}s`;
 const inSentence = (label: string) => label.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
 
 export default function Home({ loaderData }: Route.ComponentProps) {
-  const { plugins, types } = loaderData;
+  const { plugins, types, stats, latest } = loaderData;
   const [params, setParams] = useHashState();
   const inputRef = useRef<HTMLInputElement>(null);
   const { search, failed } = useSearch();
@@ -54,7 +70,16 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   return (
     <>
-      <h1>Find a skill, agent or plugin</h1>
+      <div className="hero">
+        <h1>Find a skill, agent or plugin</h1>
+        <div className="stats">
+          {stats.map(({ type, count }) => (
+            <button key={type} type="button" onClick={() => setParams({ type })}>
+              <strong>{count}</strong> {inSentence(count === 1 ? TYPES[type].label : plural(type))}
+            </button>
+          ))}
+        </div>
+      </div>
       <search className="search">
         <label htmlFor="query">Describe what you need, in English or Ukrainian</label>
         <div className="search-field">
@@ -93,13 +118,15 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           <p className="note">Search needs JavaScript. All plugins are listed below.</p>
         </noscript>
         {outcome && (
-          <div className="filters" role="group" aria-label="Type">
-            {(["all", ...types] as Filter[]).map((filter) => (
-              <button key={filter} type="button" aria-pressed={outcome.filter === filter} onClick={() => choose(filter)}>
-                {filter === "all" ? "All" : plural(filter)} {filter === "all" ? outcome.total : (outcome.counts[filter] ?? 0)}
-              </button>
-            ))}
-          </div>
+          <Filters
+            label="Type"
+            options={[
+              { value: "all" as Filter, text: `All ${outcome.total}` },
+              ...types.map((value) => ({ value, text: `${plural(value)} ${outcome.counts[value] ?? 0}` })),
+            ]}
+            selected={outcome.filter}
+            onSelect={choose}
+          />
         )}
       </search>
 
@@ -119,13 +146,28 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               : plugins.map((plugin) => <ResultCard key={plugin.id} artifact={plugin} />)}
           </ul>
         )}
-        {outcome?.total === 0 && (
-          <div className="card">
-            <h2>Nothing matches yet</h2>
-            <p>Try fewer or more general words.</p>
-          </div>
-        )}
+        {!isWaiting && <RequestLink query={query} isMain={count === 0} />}
       </section>
+
+      {latest.length > 0 && (
+        <section className="latest">
+          <div className="toolbar">
+            <h2>Latest releases</h2>
+            <Link to="/whats-new/">See all releases</Link>
+          </div>
+          <ul className="rows">
+            {latest.map(({ plugin, version, date, notes }) => (
+              <li key={`${plugin}@${version}`}>
+                <Link to={`/plugins/${plugin}/`}>
+                  {plugin} {version}
+                </Link>
+                <span>{notes}</span>
+                <time dateTime={date}>{formatDate(date)}</time>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

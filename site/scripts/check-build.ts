@@ -11,7 +11,11 @@ const MAX_SEARCH_KB = 500;
 const errors: string[] = [];
 
 const { catalog } = await loadCatalog();
-const pages = ["index.html", "404.html", "catalog.json", "search.json", ...artifactPages(catalog).map((page) => `plugins/${page}/index.html`)];
+const pages = [
+  ...["index.html", "404.html", "catalog.json", "search.json", "rss.xml"],
+  ...["whats-new", "health", "start"].map((page) => `${page}/index.html`),
+  ...artifactPages(catalog).map((page) => `plugins/${page}/index.html`),
+];
 for (const page of pages) {
   if (!existsSync(path.join(SITE, page))) errors.push(`${page}: missing`);
 }

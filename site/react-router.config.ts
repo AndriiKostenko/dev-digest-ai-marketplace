@@ -7,6 +7,6 @@ export default {
   ssr: false,
   prerender: async () => {
     const { catalog } = await loadCatalog();
-    return ["/", "/404/", "/search.json", ...artifactPages(catalog).map((page) => `/plugins/${page}/`)];
+    return ["/", "/404/", "/whats-new/", "/health/", "/start/", "/rss.xml", "/search.json", ...artifactPages(catalog).map((page) => `/plugins/${page}/`)];
   },
 } satisfies Config;

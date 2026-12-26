@@ -1,3 +1,4 @@
+import type { LastRelease } from "../app/age.ts";
 import type { Catalog, ComponentType } from "../catalog/types.ts";
 import { toWords } from "./text.ts";
 
@@ -14,6 +15,8 @@ export interface Artifact {
   name: string;
   plugin: string;
   description: string;
+  /** Plugins only. */
+  lastRelease?: LastRelease;
 }
 
 export interface SearchDocument extends Artifact {
@@ -28,7 +31,7 @@ export interface SearchData {
 }
 
 /** Leaves only the text of a Markdown document, for the index and for fragments on cards. */
-const plainText = (markdown: string) =>
+export const plainText = (markdown: string) =>
   markdown
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.|`{3,}.*)(\s|$)/gm, " ")
@@ -44,6 +47,7 @@ export function toDocuments({ plugins }: Catalog): SearchDocument[] {
       name: plugin.displayName ?? plugin.name,
       plugin: plugin.name,
       description: plugin.description,
+      lastRelease: plugin.releases[0] && { date: plugin.releases[0].date, isNew: plugin.releases.length === 1 },
       keywords: [...plugin.keywords, ...plugin.aliases].join(" "),
       body: plainText(plugin.readme ?? ""),
     },
