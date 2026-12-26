@@ -1,6 +1,6 @@
 {
   "name": "engineering-paved-path",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared engineering skills for TypeScript projects: backend and frontend architecture, Fastify, Zod, PostgreSQL, Drizzle ORM and TypeScript.",
   "author": {
     "name": "Andrii Kostenko"

@@ -3,8 +3,8 @@
 
 Covers what `claude plugin validate .` alone misses: missing source directories,
 unlisted plugins, name mismatches, missing or outdated changelogs, errors inside
-plugins, dependencies outside their version range, shared scripts that differ
-between plugins, and (with --base) plugin changes without a new version.
+plugins, dependencies outside their version range, use of a plugin that isn't a
+dependency, traces of a specific project, shared scripts that differ between plugins, and (with --base) plugin changes without a new version.
 """
 import argparse
 import json
@@ -19,6 +19,8 @@ MARKETPLACE = ".claude-plugin/marketplace.json"
 MANIFEST = ".claude-plugin/plugin.json"
 CHANGELOG = "CHANGELOG.md"
 SEMVER = re.compile(r"\d+\.\d+\.\d+")
+# Plugins are public, so they must not depend on one project or computer. The marketplace name itself is fine.
+PROJECT_TRACES = re.compile(r"(?i:dev-?digest)(?!-ai-marketplace)|/(?:Users|home)/[\w.-]+/|\.claude/(?:skills|agents)/")
 RELEASE = re.compile(r"## \[([^\]\s]+)\] - (\d{4}-\d{2}-\d{2})")
 
 
@@ -140,6 +142,38 @@ def check_dependencies(dirs):
     return errors
 
 
+def check_content(dirs):
+    """Check references to other plugins' skills and agents, and look for traces of a specific project."""
+    manifests = {}
+    for directory in dirs:
+        path = ROOT / directory / MANIFEST
+        if path.is_file():
+            manifest = json.loads(path.read_text())
+            manifests[manifest.get("name")] = (directory, manifest)
+    reference = re.compile(rf"\b({'|'.join(re.escape(name) for name in manifests)}):([a-z][a-z0-9-]*)")
+    errors = []
+    for name, (directory, manifest) in manifests.items():
+        declared = {d if isinstance(d, str) else d["name"] for d in manifest.get("dependencies", [])}
+        for path in sorted((ROOT / directory).rglob("*")):
+            if not path.is_file() or path.name == CHANGELOG:
+                continue  # A changelog may name what was removed.
+            try:
+                lines = path.read_text(encoding="utf-8").splitlines()
+            except UnicodeDecodeError:
+                continue  # Not a text file.
+            for number, line in enumerate(lines, 1):
+                place = f"{path.relative_to(ROOT)}:{number}"
+                for match in PROJECT_TRACES.finditer(line):
+                    errors.append(f"{place}: remove the project-specific '{match[0]}'")
+                for target, component in reference.findall(line):
+                    source = ROOT / manifests[target][0]
+                    if target != name and target not in declared:
+                        errors.append(f"{place}: uses {target}, which isn't in the dependencies of {name}")
+                    if not any((source / p).exists() for p in (f"skills/{component}", f"agents/{component}.md", f"commands/{component}.md")):
+                        errors.append(f"{place}: {target} has no skill or agent named {component}")
+    return errors
+
+
 def check_shared_scripts(dirs):
     """Plugins can't use each other's files, so each has a copy of these. The copies must match."""
     errors, first = [], {}
@@ -182,7 +216,7 @@ def main():
         return 1
     errors, dirs = check_entries(json.loads((ROOT / MARKETPLACE).read_text())["plugins"])
     errors += [f"{d}: claude plugin validate failed" for d in dirs if not claude_validate(d)]
-    errors += check_changelogs(dirs) + check_dependencies(dirs) + check_shared_scripts(dirs)
+    errors += check_changelogs(dirs) + check_dependencies(dirs) + check_content(dirs) + check_shared_scripts(dirs)
     if args.base:
         errors += check_versions(dirs, args.base)
 

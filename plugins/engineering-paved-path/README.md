@@ -1,11 +1,14 @@
 # engineering-paved-path
 
-Shared engineering skills for TypeScript projects. Install it on its own, or get it as a dependency of other plugins in
-this marketplace.
+Seven engineering skills for TypeScript projects: where code goes, and how to use Fastify, Zod, PostgreSQL, Drizzle and
+TypeScript well. Claude follows them when it writes or reviews code.
 
 ```bash
 claude plugin install engineering-paved-path@dev-digest-ai-marketplace
 ```
+
+You also get it with [architecture-review](../architecture-review) and [sdd-engineering](../sdd-engineering), which use
+these skills.
 
 ## Skills
 
@@ -19,13 +22,62 @@ claude plugin install engineering-paved-path@dev-digest-ai-marketplace
 | `drizzle-orm-patterns` | Schemas, queries, relations, transactions and migrations with Drizzle |
 | `typescript-expert` | Compiler errors, slow type checks, strict mode, project references and tooling |
 
-Claude loads a skill when a task needs it. To load one yourself, use its full name, such as
-`/engineering-paved-path:onion-architecture`. Agents and other plugins use the same name without the slash.
+## Use
+
+**Just work as usual.** Claude loads a skill when a task fits its description. These requests usually load one:
+
+| You ask | Skill |
+| :- | :- |
+| "Add an endpoint that cancels an order" | `onion-architecture`, `fastify-best-practices` |
+| "This route handler has 200 lines. Split it" | `onion-architecture` |
+| "A second page needs this card. Where should it live?" | `frontend-ui-architecture` |
+| "Validate the webhook payload" | `zod` |
+| "Design tables for orders and refunds" | `postgresql-table-design` |
+| "Write a query for orders with their items" | `drizzle-orm-patterns` |
+| "Why is `tsc` so slow?" | `typescript-expert` |
+
+**Load a skill yourself** when you want to be sure that Claude uses it:
+
+```text
+/engineering-paved-path:onion-architecture review the files I changed
+```
+
+**In your own agents and `CLAUDE.md`,** use the full name without the slash:
+
+```markdown
+Before you add or move backend code, load the `engineering-paved-path:onion-architecture` skill.
+```
+
+**In your own plugin,** also add `engineering-paved-path` to `dependencies` in its `plugin.json`.
 
 ## The two architecture skills
 
 They work without any setup. A project's own rules come first: if its `CLAUDE.md` or architecture docs say something
 else, Claude follows them and says so. The folder names in these skills are defaults for projects that have none.
+
+**`onion-architecture`** splits a backend into rings. Dependencies point inward only:
+
+```text
+HTTP routes, repositories, adapters  →  use cases and ports  →  domain rules
+```
+
+**`frontend-ui-architecture`** splits a frontend into layers. Each layer imports only from the ones after it:
+
+```text
+routes  →  shared components  →  data access and logic  →  design system and API types
+```
+
+Each skill has a table that says where every kind of code goes, code templates and a review checklist. The main choices
+and their reasons:
+
+| Choice | Why |
+| :- | :- |
+| Rings live inside each feature folder, not in global `domain/` or `infrastructure/` folders | A feature stays in one place and can change alone |
+| The use case opens the transaction, not the route or repository | It knows which writes belong together |
+| Dependencies are wired by hand in one file per feature | It needs no library, and the wiring is easy to read |
+| A component stays in its route until a second route needs it | Code that is shared too early is hard to change |
+| No `utils` or `common` files | A name should say what is inside |
+| Old code isn't rewritten unless you ask | A small task shouldn't become a large refactoring |
 
 `onion-architecture` also includes a
 [dependency-cruiser config](skills/onion-architecture/references/dependency-cruiser.cjs) to copy if you want CI to check
@@ -63,5 +115,4 @@ Five skills come from other repositories, under the MIT License. Each folder has
 | `drizzle-orm-patterns` | [giuseppe-trisciuoglio/developer-kit](https://github.com/giuseppe-trisciuoglio/developer-kit/tree/fe73fb33a09ee6562eeec7415a3f9a3bcf795177/plugins/developer-kit-typescript/skills/drizzle-orm-patterns) | Removed `allowed-tools`, which let the skill run any shell command without asking |
 | `typescript-expert` | [sickn33/antigravity-awesome-skills](https://github.com/sickn33/antigravity-awesome-skills/tree/750863cdbb8724b6973d95e88911fbe5d76199c0/skills/typescript-expert), adapted from vudovn/ag-kit | None |
 
-The two architecture skills were written for [dev-digest](https://github.com/AndriiKostenko/dev-digest) and rewritten here
-to work in any project.
+The two architecture skills are our own. Their reading lists are in `references/sources.md` in each folder.

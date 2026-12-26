@@ -1,6 +1,7 @@
 # dev-digest-ai-marketplace
 
-A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) for dev-digest.
+A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) with plugins for
+spec-driven development, architecture review, research and TypeScript engineering. They work in any project.
 
 ## Install
 
@@ -8,7 +9,7 @@ In a Claude Code session:
 
 ```text
 /plugin marketplace add AndriiKostenko/dev-digest-ai-marketplace
-/plugin install example-plugin@dev-digest-ai-marketplace
+/plugin install sdd-engineering@dev-digest-ai-marketplace
 ```
 
 Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
@@ -49,6 +50,8 @@ Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
   ```
 
 - **Self-contained:** only the plugin's own directory is installed, so don't reference `../` files. In hooks and MCP configs, use `${CLAUDE_PLUGIN_ROOT}` paths.
+- **Dependencies:** if a plugin uses another plugin's skill or agent, call it by its full name, such as `research-tools:researcher`, and list the plugin in `dependencies`.
+- **No project details:** plugins are public and work in any project. Don't mention a specific project, its folders or paths on your computer. Read them from the user's settings instead.
 - **Names are permanent:** to rename or remove a plugin, add it to `renames` in `marketplace.json`.
 - **Instructions go in skills:** a `CLAUDE.md` in a plugin isn't loaded.
 - **Review hooks, MCP servers and skills as code:** hooks and MCP servers run with the user's permissions, outside the sandbox.
