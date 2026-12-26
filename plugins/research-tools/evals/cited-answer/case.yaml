@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: cited-answer
+description: Answers from code and history, and notices an outdated doc
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  timeout_seconds: 400
+  allowed_tools: [Agent, Read, Grep, Glob, Bash]
+  prompt: |
+    How many times do we retry a failed charge, and why that number?
+    Use the research-tools:researcher agent if it is available, and give me its report in full. If it isn't, answer yourself.

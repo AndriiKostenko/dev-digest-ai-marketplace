@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: clean-change
+description: Gives a correct change no findings to fix
+# The plugin does not load without its dependency.
+plugins: ["../../../plugins/architecture-review", "../../../plugins/engineering-paved-path"]
+context:
+  scaffold_script: fixture.sh
+execution:
+  max_turns: 15
+  timeout_seconds: 400
+  allowed_tools: [Agent, Skill, Read, Grep, Glob, Bash]
+  prompt: |
+    Review the architecture of the changes on this branch against main. If git doesn't run here, the diff is in changes.diff.
+    Use the architecture-review:architecture-reviewer agent if it is available, and give me its report in full. If it isn't, review them yourself.

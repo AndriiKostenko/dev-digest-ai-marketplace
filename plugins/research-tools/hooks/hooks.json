@@ -1,0 +1,17 @@
+{
+  "description": "Keeps the researcher agent read-only. Other agents and the main session are not affected.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/shared/readonly-guard.mjs\" --agent research-tools:researcher",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

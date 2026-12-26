@@ -160,7 +160,8 @@ a plain copy would silently lose every limit, including read-only Bash.
   - `SubagentStop`, when it doesn't (seen in `default` mode). After a hand-back this event must not block: the report
     has already been delivered.
 - **HOOK-4.** A plugin can't use another plugin's files, so `research-tools`, `architecture-review` and
-  `sdd-engineering` each carry a copy of the read-only guard. `validate.py` fails if the copies differ.
+  `sdd-engineering` each carry a copy of the read-only guard in `scripts/shared/`. `validate.py` fails if the copies
+  differ.
 - **HOOK-5.** Code imported from `pr-self-review` (file matching, skill routing) is copied into `scripts/`. The check
   cache is left out of 1.0.0.
 
@@ -222,7 +223,7 @@ other three READMEs are short: contents, usage, limits.
 
 **Evals.** dev-digest has none for these four agents, `run-plan` or `workflow-retro`, so there is nothing to move and they
 must be written. The existing evals for the two architecture skills depend on DevDigest code and need rewriting.
-Minimum for 1.0.0, in each plugin's `evals/`:
+Minimum for 1.0.0:
 
 | Plugin | Cases |
 | :- | :- |
@@ -230,6 +231,9 @@ Minimum for 1.0.0, in each plugin's `evals/`:
 | `architecture-review` | One planted violation is found. A clean change gets no findings |
 | `research-tools` | An answer cites evidence. An unanswerable question ends in "Not found" |
 | `engineering-paved-path` | One placement case per architecture skill |
+
+A plugin with dependencies keeps its evals in `evals/<plugin>/` at the repository root, because an eval inside a plugin
+can't load another plugin, and the plugin doesn't load without its dependencies. The others use their own `evals/`.
 
 **Acceptance**
 
@@ -242,7 +246,7 @@ Minimum for 1.0.0, in each plugin's `evals/`:
 | A small sample project, not DevDigest | I run steps 1 to 6 | Every AC has a verdict with evidence |
 | The plugin folders | I search for `devdigest`, `reviewer-core`, `INSIGHTS`, `.claude/skills/` | Only source credits are found |
 
-The hook tests in dev-digest (`hooks.test.mjs`) move with the hooks they cover and run in CI.
+The hook tests in dev-digest (`hooks.test.mjs`) move to `tests/` with the hooks they cover and run in CI.
 
 ## 8. Risks
 
