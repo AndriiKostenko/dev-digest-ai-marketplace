@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { CHANGELOG, readReleases } from "./changelog.ts";
+import { t } from "../texts/text.ts";
+import { readReleases } from "./changelog.ts";
 import { type Declaration, MANIFEST, readComponents } from "./components.ts";
 import { fileUrl } from "./links.ts";
 import { asArray, isObject, type Json, MARKETPLACE, PluginFiles, Report, text } from "./source.ts";
@@ -179,19 +180,19 @@ function checkHealth(plugin: Plugin): NonNullable<Plugin["health"]> {
     descriptions: result(
       described
         .filter(({ description }) => description.length < MIN_DESCRIPTION)
-        .map(({ name, description }) => `${name}: the description has ${description.length} characters, and the minimum is ${MIN_DESCRIPTION}`),
+        .map(({ name, description }) => t("healthReasons.shortDescription", { name, length: description.length, minimum: MIN_DESCRIPTION })),
     ),
     readme: result(
       plugin.readme === undefined
-        ? ["README.md is missing"]
+        ? [t("healthReasons.noReadme")]
         : plugin.readme.split("\n").some((line) => line.trim() && !line.startsWith("#"))
           ? []
-          : ["README.md has only a heading"],
+          : [t("healthReasons.emptyReadme")],
     ),
     changelog: result(
       newest !== undefined && newest === plugin.version
         ? []
-        : [newest === undefined ? `${CHANGELOG} has no releases` : `version ${plugin.version} has no entry at the top of ${CHANGELOG}`],
+        : [newest === undefined ? t("healthReasons.noChangelog") : t("healthReasons.noChangelogEntry", { version: plugin.version ?? "" })],
     ),
   };
 }

@@ -1,8 +1,9 @@
 /** Everything here depends on the current date, so the browser calculates it: the published pages may be weeks old. */
 import { useSyncExternalStore } from "react";
+import { t } from "../texts/text.ts";
 
 const LABEL_DAYS = 30;
-const RECENT_DAYS = 180;
+export const RECENT_DAYS = 180;
 const DAY = 24 * 60 * 60 * 1000;
 
 export interface LastRelease {
@@ -14,7 +15,7 @@ export interface LastRelease {
 
 const daysBetween = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY);
 
-export const releaseLabel = (isNew: boolean) => (isNew ? "New" : "Updated");
+export const releaseLabel = (isNew: boolean) => (t(isNew ? "whatsNew.new" : "whatsNew.updated"));
 
 /** The label on a plugin's card, for the first days after a release. */
 export const cardLabel = (release: LastRelease | undefined, today: string) =>
@@ -22,10 +23,10 @@ export const cardLabel = (release: LastRelease | undefined, today: string) =>
 
 /** Why a plugin fails the "Recently updated" check, or undefined if it passes. */
 export function outdatedReason(release: LastRelease | undefined, today: string) {
-  if (!release) return "The plugin has no releases.";
+  if (!release) return t("healthReasons.noReleases");
   const days = daysBetween(release.date, today);
   if (days <= RECENT_DAYS) return undefined;
-  return `The last release was ${days} days ago. Check that it still works. A stable plugin may not need a change.`;
+  return t("healthReasons.outdated", { count: days });
 }
 
 const noChanges = () => () => {};

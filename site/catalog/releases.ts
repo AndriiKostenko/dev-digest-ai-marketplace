@@ -1,4 +1,5 @@
 import { SITE_URL } from "../site.config.ts";
+import { findText, t } from "../texts/text.ts";
 import { renderMarkdown } from "./markdown.ts";
 import type { Catalog, Release } from "./types.ts";
 
@@ -39,7 +40,7 @@ export function toRss(catalog: Catalog) {
     .map(
       ({ plugin, version, date, isNew, notes }) => `
     <item>
-      <title>${escapeXml(`${plugin} ${version}${isNew ? " (new plugin)" : ""}`)}</title>
+      <title>${escapeXml(t(isNew ? "rss.newItem" : "rss.item", { plugin, version }))}</title>
       <link>${SITE_URL}plugins/${plugin}/</link>
       <guid isPermaLink="false">${escapeXml(`${plugin}@${version}`)}</guid>
       <pubDate>${new Date(`${date}T00:00:00Z`).toUTCString()}</pubDate>
@@ -49,11 +50,11 @@ export function toRss(catalog: Catalog) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>dev-digest marketplace releases</title>
+    <title>${escapeXml(t("rss.title"))}</title>
     <link>${SITE_URL}whats-new/</link>
     <atom:link href="${SITE_URL}rss.xml" rel="self" type="application/rss+xml"/>
-    <description>New and updated Claude Code plugins</description>
-    <language>en</language>${items.join("")}
+    <description>${escapeXml(t("rss.description"))}</description>
+    <language>${findText("language")}</language>${items.join("")}
   </channel>
 </rss>
 `;

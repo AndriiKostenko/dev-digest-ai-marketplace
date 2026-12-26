@@ -1,3 +1,4 @@
+import { t } from "../../texts/text.ts";
 import { useCopy } from "../use-copy.ts";
 import { CopyStatus } from "./copy-status.tsx";
 
@@ -7,7 +8,7 @@ export function CopyButton({ command, children, label }: { command: string; chil
   return (
     <>
       <button type="button" onClick={copy} aria-label={copied || refused ? undefined : label}>
-        {copied ? "Copied" : refused ? "Selected" : children}
+        {copied ? t("copy.copied") : refused ? t("copy.selected") : children}
       </button>
       <CopyStatus copied={copied} refused={refused} />
       {refused && (

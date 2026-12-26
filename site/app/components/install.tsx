@@ -1,4 +1,5 @@
 import { REPO } from "../../site.config.ts";
+import { t } from "../../texts/text.ts";
 import { installCommand } from "../artifacts.ts";
 import { Command } from "./command.tsx";
 
@@ -7,7 +8,7 @@ export function Install({ plugin, marketplace }: { plugin: string; marketplace: 
     <div className="install">
       <Command primary>{installCommand(plugin)}</Command>
       <details>
-        <summary>For Claude Code older than 2.1.292, use two commands</summary>
+        <summary>{t("install.oldVersion")}</summary>
         <Command>{`claude plugin marketplace add ${REPO}`}</Command>
         <Command>{`claude plugin install ${plugin}@${marketplace}`}</Command>
       </details>

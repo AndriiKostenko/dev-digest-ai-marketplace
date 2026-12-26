@@ -1,0 +1,229 @@
+{
+  "language": "en",
+  "dateFormat": "en-GB",
+
+  "site": {
+    "name": "dev-digest marketplace",
+    "pageTitle": "{title} – dev-digest marketplace",
+    "description": "Claude Code plugins for dev-digest",
+    "skipToContent": "Skip to content",
+    "menu": "Main",
+    "repository": "Repository on GitHub",
+    "allPlugins": "See all plugins"
+  },
+  "menu": {
+    "search": "Search",
+    "whatsNew": "What's new",
+    "health": "Health",
+    "start": "Get started"
+  },
+  "types": {
+    "plugin": { "name": "Plugin", "filter": "Plugins", "noun": { "one": "plugin", "other": "plugins" } },
+    "skill": { "name": "Skill", "filter": "Skills", "noun": { "one": "skill", "other": "skills" } },
+    "agent": { "name": "Agent", "filter": "Agents", "noun": { "one": "agent", "other": "agents" } },
+    "command": { "name": "Command", "filter": "Commands", "noun": { "one": "command", "other": "commands" } },
+    "hook": { "name": "Hook", "filter": "Hooks", "noun": { "one": "hook", "other": "hooks" } },
+    "mcp": { "name": "MCP server", "filter": "MCP servers", "noun": { "one": "MCP server", "other": "MCP servers" } },
+    "lsp": { "name": "LSP server", "filter": "LSP servers", "noun": { "one": "LSP server", "other": "LSP servers" } },
+    "monitor": { "name": "Monitor", "filter": "Monitors", "noun": { "one": "monitor", "other": "monitors" } },
+    "bin": { "name": "Executable", "filter": "Executables", "noun": { "one": "executable", "other": "executables" } }
+  },
+
+  "home": {
+    "title": "Find a skill, agent or plugin",
+    "stat": "<strong>{count}</strong> {noun}",
+    "searchLabel": "Describe what you need, in English or Ukrainian",
+    "searchPlaceholder": "For example: a skill for code review",
+    "clear": "Clear search",
+    "noJavaScript": "Search needs JavaScript. All plugins are listed below.",
+    "filters": "Type",
+    "filterAll": "All {count}",
+    "filterType": "{type} {count}",
+    "results": "Results",
+    "resultNoun": { "one": "result", "other": "results" },
+    "found": "{count} {noun}",
+    "typeIgnored": "No {noun} match, so all types are shown: {found}",
+    "loading": "Loading search…",
+    "failed": "Search didn't load. Reload the page to try again.",
+    "searchAllTypes": "Search all types",
+    "latest": "Latest releases",
+    "allReleases": "See all releases"
+  },
+  "card": {
+    "typeInPlugin": "<type>{type}</type> in {plugin}",
+    "copyInstall": "Copy install command",
+    "copyInstallLabel": "Copy install command for {plugin}",
+    "installs": "Installs {plugin}"
+  },
+  "request": {
+    "small": "Not what you need? <link>Request an artifact</link>. The request is a public GitHub issue, so leave out client names and project details.",
+    "title": "Nothing matches yet",
+    "text": "Try fewer or more general words, or ask the maintainers to add it. The request is a public GitHub issue, so leave out client names and project details.",
+    "button": "Request this artifact",
+    "issueTitle": "Request: {query}"
+  },
+  "copy": {
+    "button": "Copy",
+    "buttonLabel": "Copy {command}",
+    "copied": "Copied",
+    "selected": "Selected",
+    "refused": "The browser refused to copy. The command is selected, so you can copy it."
+  },
+  "install": {
+    "oldVersion": "For Claude Code older than 2.1.292, use two commands"
+  },
+
+  "plugin": {
+    "back": "All plugins",
+    "version": "Version {version}",
+    "versionWithDate": "Version {version}, {date}",
+    "inside": "What is inside",
+    "readme": "README",
+    "author": "Author",
+    "claudeCode": "Claude Code version",
+    "dependencies": "Also installs",
+    "dependencyFrom": "from {marketplace}",
+    "keywords": "Keywords",
+    "source": "Source",
+    "commit": "Commit {commit}",
+    "files": "Files",
+    "releases": "Releases",
+    "renamed": "This plugin is now called <link>{plugin}</link>.",
+    "removed": "This plugin was removed from the marketplace."
+  },
+  "component": {
+    "pageTitle": "{name} in {plugin}",
+    "back": "Back to {plugin}",
+    "typeInPlugin": "<type>{type}</type> in <link>{plugin}</link>",
+    "installsPlugin": "Installs the whole {plugin} plugin. <link>See what it runs on your machine</link>",
+    "fullText": "Full text",
+    "startWith": "Start it with",
+    "tools": "Tools",
+    "source": "Source",
+    "documents": "Other documents"
+  },
+  "footprint": {
+    "title": "What runs on your machine",
+    "text": "Listed automatically from the plugin's files. This is not a security review.",
+    "external": "Contents are in another repository and were not scanned. Check them there before you install the plugin.",
+    "nothing": "No hooks, servers or scripts found.",
+    "hooks": "Hooks",
+    "hook": "{event}: <code>{action}</code>",
+    "hookWithMatcher": "{event} ({matcher}): <code>{action}</code>",
+    "servers": "Servers",
+    "server": "{name} ({kind}): <code>{target}</code>",
+    "serverWithValues": "{name} ({kind}): <code>{target}</code>, with values for <code>{names}</code>",
+    "monitors": "Monitors",
+    "monitor": "{name}: <code>{command}</code>",
+    "scripts": "Scripts",
+    "onLoad": "Runs on load",
+    "onLoadCommand": "<code>{command}</code> when {artifact} starts",
+    "tools": "Tools",
+    "artifactTools": "{artifact}:"
+  },
+  "tools": {
+    "any": "Not restricted",
+    "anyExcept": "Not restricted, except <code>{denied}</code>",
+    "none": "None",
+    "noneExcept": "None, except <code>{denied}</code>",
+    "only": "<code>{allowed}</code>",
+    "onlyExcept": "<code>{allowed}</code>, except <code>{denied}</code>"
+  },
+
+  "whatsNew": {
+    "title": "What's new",
+    "description": "Every plugin release, newest first",
+    "text": "Every plugin release, newest first. Auto-update is off by default. To turn it on, run <code>/plugin</code> in Claude Code and open <strong>Marketplaces</strong>.",
+    "filters": "Plugin",
+    "filterAll": "All",
+    "rss": "RSS feed",
+    "copyUpdate": "Copy update command",
+    "copyUpdateLabel": "Copy update command for {plugin}",
+    "empty": "There are no releases yet.",
+    "new": "New",
+    "updated": "Updated"
+  },
+  "rss": {
+    "title": "dev-digest marketplace releases",
+    "linkTitle": "Plugin releases",
+    "description": "New and updated Claude Code plugins",
+    "item": "{plugin} {version}",
+    "newItem": "{plugin} {version} (new plugin)"
+  },
+
+  "health": {
+    "title": "Catalog health",
+    "description": "Checks of the plugins in this marketplace, and what needs attention",
+    "text": {
+      "one": "Calculated from the {count} plugin in this repository. Select a check to see what needs attention.",
+      "other": "Calculated from the {count} plugins in this repository. Select a check to see what needs attention."
+    },
+    "checks": "Check",
+    "count": "{passed} <small>of {total}</small>",
+    "unknownCount": "–",
+    "needsAttention": "{check}: needs attention",
+    "allPass": "{check}: every plugin passes",
+    "notCalculated": "{check}: not calculated yet",
+    "descriptions": { "name": "Descriptions", "rule": "Plugins, skills and agents have a clear description" },
+    "readme": { "name": "README", "rule": "The plugin explains how to use it" },
+    "changelog": { "name": "Changelog", "rule": "The current version has an entry" },
+    "recent": { "name": "Recently updated", "rule": "Released in the last {days} days" }
+  },
+  "healthReasons": {
+    "shortDescription": "{name}: the description has {length} characters, and the minimum is {minimum}",
+    "noReadme": "README.md is missing",
+    "emptyReadme": "README.md has only a heading",
+    "noChangelog": "CHANGELOG.md has no releases",
+    "noChangelogEntry": "version {version} has no entry at the top of CHANGELOG.md",
+    "noReleases": "The plugin has no releases.",
+    "outdated": {
+      "one": "The last release was {count} day ago. Check that it still works. A stable plugin may not need a change.",
+      "other": "The last release was {count} days ago. Check that it still works. A stable plugin may not need a change."
+    }
+  },
+
+  "start": {
+    "pageTitle": "Get started",
+    "description": "Install your first plugin from this marketplace",
+    "title": "Your first plugin in 30 seconds",
+    "text": "You need Claude Code, installed and signed in. <link>Install Claude Code first</link>",
+    "places": "Where to run the commands",
+    "terminal": "Terminal",
+    "session": "In a Claude Code session",
+    "add": { "title": "Add the marketplace", "note": "You do this once." },
+    "install": {
+      "title": "Install a plugin",
+      "note": "This one is a small example. Replace the name with any plugin from the catalog."
+    },
+    "load": { "title": "Load it", "note": "Makes the plugin available in this session." },
+    "check": {
+      "title": "Check that it works",
+      "terminalNote": "Start Claude Code and send this. It confirms that the plugin is installed.",
+      "sessionNote": "It confirms that the plugin is installed."
+    },
+    "updates": {
+      "title": "Keep plugins up to date",
+      "text": "Auto-update is off by default. To turn it on, run <code>/plugin</code> and open <strong>Marketplaces</strong>. To update one plugin now, run <code>{command}</code>."
+    },
+    "missing": {
+      "title": "The plugin doesn't appear",
+      "text": "Run <code>/reload-plugins</code> in a session that was already open, or start a new one."
+    },
+    "failure": {
+      "title": "A command fails",
+      "text": "Check that you can open <link>the repository on GitHub</link>. Then run <code>claude update</code>: an old version of Claude Code may not know the command."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address may be wrong, or the plugin was renamed or removed."
+  },
+
+  "catalog": {
+    "hookRequest": "Sends a request to {address}",
+    "hookTool": "Calls {tool} on the MCP server {server}",
+    "headersFrom": "{target}, headers from: {command}",
+    "executable": "Adds the {name} command while the plugin is enabled",
+    "image": "Image"
+  }
+}

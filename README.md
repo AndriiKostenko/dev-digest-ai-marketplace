@@ -51,4 +51,6 @@ Set `MARKETPLACE_ROOT=tests/fixtures/marketplace` for the build and check to see
 To improve search, edit `site/search/synonyms.json` (general words) or `site/search/aliases.json` (words for one
 plugin or component), and add the query to `site/tests/queries.json`. `npm test` shows which queries miss.
 
+The site's own texts are in `site/texts/en.json`, not in components. Plugin names and descriptions come from the plugins.
+
 `npm run build && npm run check && npm run preview` serves the finished site the way GitHub Pages does.

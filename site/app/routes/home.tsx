@@ -5,20 +5,22 @@ import { listReleases } from "../../catalog/releases.ts";
 import { loadSearchData } from "../../catalog/search-data.ts";
 import { type ArtifactType, plainText } from "../../search/documents.ts";
 import type { Filter } from "../../search/engine.ts";
-import { formatDate, TYPES } from "../artifacts.ts";
+import { t } from "../../texts/text.ts";
+import { formatDate, ICONS } from "../artifacts.ts";
 import { Filters } from "../components/filters.tsx";
 import { RequestLink } from "../components/request-link.tsx";
 import { ResultCard } from "../components/result-card.tsx";
+import { Text } from "../components/text.tsx";
 import { useHashState } from "../use-hash-state.ts";
 import { useSearch } from "../use-search.ts";
 import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = () => [
-  { title: "dev-digest marketplace" },
-  { name: "description", content: "Claude Code plugins for dev-digest" },
+  { title: t("site.name") },
+  { name: "description", content: t("site.description") },
 ];
 
-const TYPE_ORDER = Object.keys(TYPES) as ArtifactType[];
+const TYPE_ORDER = Object.keys(ICONS) as ArtifactType[];
 const STATS = ["plugin", "skill", "agent"] as const;
 const LATEST_RELEASES = 3;
 
@@ -43,10 +45,6 @@ export async function loader() {
   };
 }
 
-const plural = (type: ArtifactType) => `${TYPES[type].label}s`;
-/** "Skill" as "skill", but "MCP server" stays as it is. */
-const inSentence = (label: string) => label.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase());
-
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { plugins, types, stats, latest } = loaderData;
   const [params, setParams] = useHashState();
@@ -61,27 +59,30 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
   const choose = (filter: Filter) => setParams({ q: query, type: filter });
   const count = outcome?.results.length ?? plugins.length;
-  const noun = !outcome || outcome.filter !== "all" ? inSentence(TYPES[outcome ? (outcome.filter as ArtifactType) : "plugin"].label) : "result";
+  const shown = outcome?.filter ?? "plugin";
+  const noun = t(shown === "all" ? "home.resultNoun" : `types.${shown}.noun`, { count });
 
-  let summary = `${count} ${noun}${count === 1 ? "" : "s"}`;
-  if (outcome?.ignoredType) summary = `No ${inSentence(plural(outcome.ignoredType))} match, so all types are shown: ${summary}`;
-  if (isWaiting) summary = "Loading search…";
-  if (failed) summary = "Search didn't load. Reload the page to try again.";
+  let summary = t("home.found", { count, noun });
+  if (outcome?.ignoredType) {
+    summary = t("home.typeIgnored", { noun: t(`types.${outcome.ignoredType}.noun`, { count: 0 }), found: summary });
+  }
+  if (isWaiting) summary = t("home.loading");
+  if (failed) summary = t("home.failed");
 
   return (
     <>
       <div className="hero">
-        <h1>Find a skill, agent or plugin</h1>
+        <h1>{t("home.title")}</h1>
         <div className="stats">
           {stats.map(({ type, count }) => (
             <button key={type} type="button" onClick={() => setParams({ type })}>
-              <strong>{count}</strong> {inSentence(count === 1 ? TYPES[type].label : plural(type))}
+              <Text id="home.stat" values={{ count, noun: t(`types.${type}.noun`, { count }) }} />
             </button>
           ))}
         </div>
       </div>
       <search className="search">
-        <label htmlFor="query">Describe what you need, in English or Ukrainian</label>
+        <label htmlFor="query">{t("home.searchLabel")}</label>
         <div className="search-field">
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <circle cx="11" cy="11" r="7" />
@@ -94,7 +95,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             value={query}
             // A new query decides the filter again.
             onChange={(event) => setParams({ q: event.target.value })}
-            placeholder="For example: a skill for code review"
+            placeholder={t("home.searchPlaceholder")}
             autoComplete="off"
             spellCheck={false}
           />
@@ -102,7 +103,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
             <button
               type="button"
               className="clear"
-              aria-label="Clear search"
+              aria-label={t("home.clear")}
               onClick={() => {
                 setParams({});
                 inputRef.current?.focus();
@@ -115,14 +116,14 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           )}
         </div>
         <noscript>
-          <p className="note">Search needs JavaScript. All plugins are listed below.</p>
+          <p className="note">{t("home.noJavaScript")}</p>
         </noscript>
         {outcome && (
           <Filters
-            label="Type"
+            label={t("home.filters")}
             options={[
-              { value: "all" as Filter, text: `All ${outcome.total}` },
-              ...types.map((value) => ({ value, text: `${plural(value)} ${outcome.counts[value] ?? 0}` })),
+              { value: "all" as Filter, text: t("home.filterAll", { count: outcome.total }) },
+              ...types.map((value) => ({ value, text: t("home.filterType", { type: t(`types.${value}.filter`), count: outcome.counts[value] ?? 0 }) })),
             ]}
             selected={outcome.filter}
             onSelect={choose}
@@ -130,12 +131,12 @@ export default function Home({ loaderData }: Route.ComponentProps) {
         )}
       </search>
 
-      <section aria-label="Results">
+      <section aria-label={t("home.results")}>
         <div className="summary">
           <span role="status">{summary}</span>
           {outcome && outcome.filter !== "all" && outcome.total > count && (outcome.fromQuery || count === 0) && (
             <button type="button" className="link" onClick={() => choose("all")}>
-              Search all types
+              {t("home.searchAllTypes")}
             </button>
           )}
         </div>
@@ -152,8 +153,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
       {latest.length > 0 && (
         <section className="latest">
           <div className="toolbar">
-            <h2>Latest releases</h2>
-            <Link to="/whats-new/">See all releases</Link>
+            <h2>{t("home.latest")}</h2>
+            <Link to="/whats-new/">{t("home.allReleases")}</Link>
           </div>
           <ul className="rows">
             {latest.map(({ plugin, version, date, notes }) => (
