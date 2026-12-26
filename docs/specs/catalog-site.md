@@ -364,8 +364,8 @@ variant was not tested.
 - **DEP-3.** Actions are pinned by commit SHA, as in `validate.yml`. Dependencies are installed from the lockfile.
 - **DEP-4.** `validate.yml` stays separate and keeps checking the plugins.
 
-**One-time manual step:** in the repository settings, set **Pages → Source** to **GitHub Actions**. Pages is not
-enabled yet.
+**One-time manual step, done on 2026-12-26:** in the repository settings, set **Pages → Source** to
+**GitHub Actions**.
 
 **GitHub Pages limits:** 1 GB per site and a soft limit of 100 GB of traffic a month. This site should stay far below
 both.

@@ -48,3 +48,16 @@ Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
 - **Names are permanent:** to rename or remove a plugin, add it to `renames` in `marketplace.json`.
 - **Instructions go in skills:** a `CLAUDE.md` in a plugin isn't loaded.
 - **Review hooks, MCP servers and skills as code:** hooks and MCP servers run with the user's permissions, outside the sandbox.
+
+## Catalog site
+
+`site/` holds the [catalog site](https://andriikostenko.github.io/dev-digest-ai-marketplace/), described in its
+[specification](docs/specs/catalog-site.md). A merge to `main` publishes it. To work on it (needs Node.js 22.22 or later):
+
+```bash
+cd site
+npm ci
+npm run dev
+```
+
+`npm run build && npm run check && npm run preview` serves the finished site the way GitHub Pages does.
