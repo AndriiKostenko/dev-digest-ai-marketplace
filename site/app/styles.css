@@ -102,6 +102,40 @@ nav a[aria-current="page"] {
   color: var(--text);
 }
 
+/* Focused by scripts, not by the user. */
+[tabindex="-1"]:focus {
+  outline: 0;
+}
+
+.visually-hidden,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  left: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+/* High contrast modes replace background colors, which mark the current item. */
+@media (forced-colors: active) {
+  [aria-pressed="true"],
+  [aria-current="page"] {
+    border: 2px solid Highlight;
+    text-decoration: underline;
+  }
+}
+
 .brand {
   color: var(--text);
   font: 700 19px Roboto, Arial, sans-serif;
