@@ -131,6 +131,7 @@ interface Plugin {
   aliases: string[];
   sourceKind: "local" | "external";
   sourceUrl?: string; // Unknown for some external sources
+  folder?: string; // Local plugins only
   files: string[];
   readme?: string;
   components: Component[];
@@ -147,6 +148,7 @@ interface Component {
   aliases: string[];
   body?: string;
   docs?: { path: string; text: string }[]; // Other Markdown files in a skill's folder
+  file: string; // Relative to the plugin
   sourceUrl: string; // Pinned to the commit
 }
 
@@ -375,7 +377,7 @@ both.
 
 ## 7. Security and privacy
 
-- **SEC-1.** Text from plugins is untrusted. Raw HTML in Markdown is removed, and links allow only `https:`, `http:`,
+- **SEC-1.** Text from plugins is untrusted. Raw HTML in Markdown is shown as text, and links allow only `https:`, `http:`,
   `mailto:` and relative addresses.
 - **SEC-2.** A Content Security Policy blocks third-party scripts. GitHub Pages can't send custom headers, so the
   policy is a `<meta>` tag. Inline scripts that React Router adds to the pages are allowed by hash, calculated after
