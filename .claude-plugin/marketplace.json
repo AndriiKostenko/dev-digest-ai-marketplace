@@ -10,6 +10,11 @@
       "name": "example-plugin",
       "source": "./plugins/example-plugin",
       "description": "Starter plugin with one skill. Copy it to create a new plugin."
+    },
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills for TypeScript projects: architecture, Fastify, Zod, PostgreSQL, Drizzle and TypeScript."
     }
   ]
 }
