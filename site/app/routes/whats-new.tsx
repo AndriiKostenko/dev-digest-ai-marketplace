@@ -2,17 +2,19 @@ import { Link } from "react-router";
 import { loadCatalog } from "../../catalog/load.ts";
 import { listReleases } from "../../catalog/releases.ts";
 import { BASE } from "../../site.config.ts";
+import { t } from "../../texts/text.ts";
 import { releaseLabel } from "../age.ts";
 import { formatDate, pageTitle } from "../artifacts.ts";
 import { CopyButton } from "../components/copy-button.tsx";
 import { Filters } from "../components/filters.tsx";
 import { Markdown } from "../components/markdown.tsx";
+import { Text } from "../components/text.tsx";
 import { useHashState } from "../use-hash-state.ts";
 import type { Route } from "./+types/whats-new";
 
 export const meta: Route.MetaFunction = () => [
-  { title: pageTitle("What's new") },
-  { name: "description", content: "Every plugin release, newest first" },
+  { title: pageTitle(t("whatsNew.title")) },
+  { name: "description", content: t("whatsNew.description") },
 ];
 
 export async function loader() {
@@ -28,19 +30,18 @@ export default function WhatsNew({ loaderData }: Route.ComponentProps) {
   const shown = releases.filter(({ plugin }) => !selected || plugin === selected);
   return (
     <>
-      <h1>What's new</h1>
+      <h1>{t("whatsNew.title")}</h1>
       <p className="lead">
-        Every plugin release, newest first. Auto-update is off by default. To turn it on, run <code>/plugin</code> in Claude Code and open{" "}
-        <strong>Marketplaces</strong>.
+        <Text id="whatsNew.text" />
       </p>
       <div className="toolbar">
         <Filters
-          label="Plugin"
-          options={[{ value: "", text: "All" }, ...plugins.map((plugin) => ({ value: plugin, text: plugin }))]}
+          label={t("whatsNew.filters")}
+          options={[{ value: "", text: t("whatsNew.filterAll") }, ...plugins.map((plugin) => ({ value: plugin, text: plugin }))]}
           selected={selected}
           onSelect={(plugin) => setParams({ plugin })}
         />
-        <a href={`${BASE}rss.xml`}>RSS feed</a>
+        <a href={`${BASE}rss.xml`}>{t("whatsNew.rss")}</a>
       </div>
       <ol className="rows">
         {shown.map(({ plugin, version, date, isNew, notes }) => (
@@ -57,13 +58,13 @@ export default function WhatsNew({ loaderData }: Route.ComponentProps) {
               </div>
               <Markdown html={notes} />
             </div>
-            <CopyButton command={`claude plugin update ${plugin}@${marketplace}`} label={`Copy update command for ${plugin}`}>
-              Copy update command
+            <CopyButton command={`claude plugin update ${plugin}@${marketplace}`} label={t("whatsNew.copyUpdateLabel", { plugin })}>
+              {t("whatsNew.copyUpdate")}
             </CopyButton>
           </li>
         ))}
       </ol>
-      {releases.length === 0 && <p>There are no releases yet.</p>}
+      {releases.length === 0 && <p>{t("whatsNew.empty")}</p>}
     </>
   );
 }

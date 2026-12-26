@@ -1,3 +1,4 @@
+import { t } from "../../texts/text.ts";
 import { useCopy } from "../use-copy.ts";
 import { CopyStatus } from "./copy-status.tsx";
 
@@ -7,8 +8,8 @@ export function Command({ children: command, primary = false }: { children: stri
   return (
     <div className="command">
       <code ref={textRef}>{command}</code>
-      <button type="button" className={primary ? "primary" : undefined} onClick={copy} aria-label={copied || refused ? undefined : `Copy ${command}`}>
-        {copied ? "Copied" : refused ? "Selected" : "Copy"}
+      <button type="button" className={primary ? "primary" : undefined} onClick={copy} aria-label={copied || refused ? undefined : t("copy.buttonLabel", { command })}>
+        {t(copied ? "copy.copied" : refused ? "copy.selected" : "copy.button")}
       </button>
       <CopyStatus copied={copied} refused={refused} />
     </div>

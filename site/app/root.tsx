@@ -4,16 +4,17 @@ import "./styles.css";
 import type { ReactNode } from "react";
 import { Link, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration } from "react-router";
 import { BASE, REPO } from "../site.config.ts";
+import { findText, type TextKey, t } from "../texts/text.ts";
 import { usePageFocus } from "./use-page-focus.ts";
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={findText("language")}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
-        <link rel="alternate" type="application/rss+xml" title="Plugin releases" href={`${BASE}rss.xml`} />
+        <link rel="alternate" type="application/rss+xml" title={t("rss.linkTitle")} href={`${BASE}rss.xml`} />
         <Links />
       </head>
       <body>
@@ -25,11 +26,11 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-const PAGES = [
-  { to: "/", name: "Search" },
-  { to: "/whats-new/", name: "What's new" },
-  { to: "/health/", name: "Health" },
-  { to: "/start/", name: "Get started" },
+const PAGES: { to: string; name: TextKey }[] = [
+  { to: "/", name: "menu.search" },
+  { to: "/whats-new/", name: "menu.whatsNew" },
+  { to: "/health/", name: "menu.health" },
+  { to: "/start/", name: "menu.start" },
 ];
 
 /** Lets keyboard users pass the menu. The address stays the same, because the part after "#" holds the search. */
@@ -43,7 +44,7 @@ function SkipLink() {
         document.getElementById("content")?.focus();
       }}
     >
-      Skip to content
+      {t("site.skipToContent")}
     </a>
   );
 }
@@ -55,12 +56,12 @@ export default function App() {
       <SkipLink />
       <header>
         <Link to="/" className="brand">
-          dev-digest marketplace
+          {t("site.name")}
         </Link>
-        <nav aria-label="Main">
+        <nav aria-label={t("site.menu")}>
           {PAGES.map(({ to, name }) => (
             <NavLink key={to} to={to} end>
-              {name}
+              {t(name)}
             </NavLink>
           ))}
         </nav>
@@ -69,7 +70,7 @@ export default function App() {
         <Outlet />
       </main>
       <footer>
-        <a href={`https://github.com/${REPO}`}>Repository on GitHub</a>
+        <a href={`https://github.com/${REPO}`}>{t("site.repository")}</a>
       </footer>
     </>
   );

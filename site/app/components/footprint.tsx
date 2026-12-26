@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import type { Footprint as Data } from "../../catalog/types.ts";
+import { t } from "../../texts/text.ts";
+import { Text } from "./text.tsx";
 
 /** The catalog's footprint, with a link to the file of each item. */
 export type LinkedFootprint = {
@@ -23,17 +25,10 @@ function Group({ title, items }: { title: string; items: { file: string; url: st
   );
 }
 
-export function describeTools({ allowed, denied }: Pick<Data["tools"][number], "allowed" | "denied">) {
-  return (
-    <>
-      {allowed === null ? "Not restricted" : allowed.length ? <code>{allowed.join(", ")}</code> : "None"}
-      {denied.length > 0 && (
-        <>
-          , except <code>{denied.join(", ")}</code>
-        </>
-      )}
-    </>
-  );
+export function Tools({ allowed, denied }: Pick<Data["tools"][number], "allowed" | "denied">) {
+  const kind = allowed === null ? "any" : allowed.length ? "only" : "none";
+  const values = { allowed: allowed?.join(", ") ?? "", denied: denied.join(", ") };
+  return <Text id={denied.length ? `tools.${kind}Except` : `tools.${kind}`} values={values} />;
 }
 
 export function Footprint({ data }: { data: LinkedFootprint }) {
@@ -41,67 +36,51 @@ export function Footprint({ data }: { data: LinkedFootprint }) {
   const runsNothing = [hooks, servers, monitors, scripts, loadTimeCommands].every((list) => list.length === 0);
   return (
     <section className="footprint" aria-labelledby="footprint">
-      <h2 id="footprint">What runs on your machine</h2>
-      <p>Listed automatically from the plugin's files. This is not a security review.</p>
-      {runsNothing && <p className="nothing">No hooks, servers or scripts found.</p>}
+      <h2 id="footprint">{t("footprint.title")}</h2>
+      <p>{t("footprint.text")}</p>
+      {runsNothing && <p className="nothing">{t("footprint.nothing")}</p>}
       <Group
-        title="Hooks"
+        title={t("footprint.hooks")}
         items={hooks.map(({ event, matcher, action, ...item }) => ({
           ...item,
-          content: (
-            <>
-              {event}
-              {matcher && ` (${matcher})`}: <code>{action}</code>
-            </>
+          content: matcher ? (
+            <Text id="footprint.hookWithMatcher" values={{ event, matcher, action }} />
+          ) : (
+            <Text id="footprint.hook" values={{ event, action }} />
           ),
         }))}
       />
       <Group
-        title="Servers"
+        title={t("footprint.servers")}
         items={servers.map(({ kind, name, target, envNames, ...item }) => ({
           ...item,
           content: (
-            <>
-              {name} ({kind.toUpperCase()}): <code>{target}</code>
-              {envNames.length > 0 && (
-                <>
-                  , with values for <code>{envNames.join(", ")}</code>
-                </>
-              )}
-            </>
+            <Text
+              id={envNames.length ? "footprint.serverWithValues" : "footprint.server"}
+              values={{ name, kind: kind.toUpperCase(), target, names: envNames.join(", ") }}
+            />
           ),
         }))}
       />
       <Group
-        title="Monitors"
-        items={monitors.map(({ name, command, ...item }) => ({
-          ...item,
-          content: (
-            <>
-              {name}: <code>{command}</code>
-            </>
-          ),
-        }))}
+        title={t("footprint.monitors")}
+        items={monitors.map(({ name, command, ...item }) => ({ ...item, content: <Text id="footprint.monitor" values={{ name, command }} /> }))}
       />
-      <Group title="Scripts" items={scripts.map((item) => ({ ...item, content: <code>{item.file}</code> }))} />
+      <Group title={t("footprint.scripts")} items={scripts.map((item) => ({ ...item, content: <code>{item.file}</code> }))} />
       <Group
-        title="Runs on load"
+        title={t("footprint.onLoad")}
         items={loadTimeCommands.map(({ artifact, command, ...item }) => ({
           ...item,
-          content: (
-            <>
-              <code>{command}</code> when {artifact} starts
-            </>
-          ),
+          content: <Text id="footprint.onLoadCommand" values={{ command, artifact }} />,
         }))}
       />
       <Group
-        title="Tools"
+        title={t("footprint.tools")}
         items={tools.map(({ artifact, allowed, denied, ...item }) => ({
           ...item,
           content: (
             <>
-              {artifact}: {describeTools({ allowed, denied })}
+              {t("footprint.artifactTools", { artifact })} <Tools allowed={allowed} denied={denied} />
             </>
           ),
         }))}

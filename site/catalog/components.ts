@@ -1,4 +1,5 @@
 import path from "node:path";
+import { t } from "../texts/text.ts";
 import { asArray, isObject, type Json, type PluginFiles, text } from "./source.ts";
 import type { Component, ComponentType, Footprint } from "./types.ts";
 
@@ -36,9 +37,9 @@ function hookAction(handler: Json) {
     case "command":
       return commandLine(handler);
     case "http":
-      return `Sends a request to ${address(text(handler.url))}`;
+      return t("catalog.hookRequest", { address: address(text(handler.url)) });
     case "mcp_tool":
-      return `Calls ${text(handler.tool)} on the MCP server ${text(handler.server)}`;
+      return t("catalog.hookTool", { tool: text(handler.tool), server: text(handler.server) });
     default:
       return oneLine(`${text(handler.type) || "unknown"}: ${text(handler.prompt)}`);
   }
@@ -177,7 +178,8 @@ export function readComponents(files: PluginFiles, declarations: Declaration[]) 
           continue;
         }
         const helper = text(server.headersHelper);
-        const target = (text(server.url) ? address(text(server.url)) : commandLine(server)) + (helper ? `, headers from: ${helper}` : "");
+        const main = text(server.url) ? address(text(server.url)) : commandLine(server);
+        const target = helper ? t("catalog.headersFrom", { target: main, command: helper }) : main;
         servers.set(name, { kind, name, target, envNames: names(server.env, server.headers), file });
       }
     };
@@ -251,7 +253,7 @@ export function readComponents(files: PluginFiles, declarations: Declaration[]) 
   }
   for (const file of files.below("bin")) {
     const name = path.posix.basename(file);
-    found.push({ type: "bin", name, description: `Adds the ${name} command while the plugin is enabled`, file });
+    found.push({ type: "bin", name, description: t("catalog.executable", { name }), file });
   }
   footprint.scripts = files.list.filter(
     (file) => file.startsWith("bin/") || SCRIPT.test(file) || files.read(file)?.startsWith("#!"),

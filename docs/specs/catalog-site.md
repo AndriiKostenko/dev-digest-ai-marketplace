@@ -375,6 +375,8 @@ variant was not tested.
 - **DEP-2.** Only the deploy job gets `pages: write` and `id-token: write`. It uses the `github-pages` environment.
 - **DEP-3.** Actions are pinned by commit SHA, as in `validate.yml`. Dependencies are installed from the lockfile.
 - **DEP-4.** `validate.yml` stays separate and keeps checking the plugins.
+- **DEP-5.** A pull request shows `Site tests` and `Site build` as checks of their own, apart from the plugins' `validate`.
+  `Site publish` runs on `main`, only after both pass.
 
 **One-time manual step, done on 2026-12-26:** in the repository settings, set **Pages → Source** to
 **GitHub Actions**.

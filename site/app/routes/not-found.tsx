@@ -1,13 +1,15 @@
 import { Link } from "react-router";
+import { t } from "../../texts/text.ts";
+import { pageTitle } from "../artifacts.ts";
 
-export const meta = () => [{ title: "Page not found – dev-digest marketplace" }];
+export const meta = () => [{ title: pageTitle(t("notFound.title")) }];
 
 export default function NotFound() {
   return (
     <>
-      <h1>Page not found</h1>
-      <p className="lead">The address may be wrong, or the plugin was renamed or removed.</p>
-      <Link to="/">See all plugins</Link>
+      <h1>{t("notFound.title")}</h1>
+      <p className="lead">{t("notFound.text")}</p>
+      <Link to="/">{t("site.allPlugins")}</Link>
     </>
   );
 }

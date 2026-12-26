@@ -3,10 +3,12 @@ import { fileUrl } from "../../catalog/links.ts";
 import { loadCatalog } from "../../catalog/load.ts";
 import { renderMarkdown } from "../../catalog/markdown.ts";
 import type { Footprint as FootprintData } from "../../catalog/types.ts";
-import { formatDate, pageTitle, TYPES } from "../artifacts.ts";
+import { t } from "../../texts/text.ts";
+import { formatDate, pageTitle } from "../artifacts.ts";
 import { Footprint, type LinkedFootprint } from "../components/footprint.tsx";
 import { Install } from "../components/install.tsx";
 import { Markdown } from "../components/markdown.tsx";
+import { Text } from "../components/text.tsx";
 import { TypeIcon } from "../components/type-icon.tsx";
 import type { Route } from "./+types/plugin";
 
@@ -65,14 +67,15 @@ export default function PluginPage({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <Link to="/" className="back">
-        All plugins
+        {t("plugin.back")}
       </Link>
       <div className="title">
         <h1>{plugin.displayName ?? plugin.name}</h1>
         {plugin.version && (
           <span>
-            Version {plugin.version}
-            {newest && `, ${formatDate(newest.date)}`}
+            {newest
+              ? t("plugin.versionWithDate", { version: plugin.version, date: formatDate(newest.date) })
+              : t("plugin.version", { version: plugin.version })}
           </span>
         )}
       </div>
@@ -86,7 +89,7 @@ export default function PluginPage({ loaderData }: Route.ComponentProps) {
               <Footprint data={contents.footprint} />
               {contents.components.length > 0 && (
                 <section>
-                  <h2>What is inside</h2>
+                  <h2>{t("plugin.inside")}</h2>
                   <ul className="cards small">
                     {contents.components.map(({ id, type, name, description }) => (
                       <li key={id} className="card">
@@ -94,7 +97,7 @@ export default function PluginPage({ loaderData }: Route.ComponentProps) {
                           <TypeIcon type={type} />
                           <span>
                             <strong>{name}</strong>
-                            <span className={`type-label type-${type}`}>{TYPES[type].label}</span>
+                            <span className={`type-label type-${type}`}>{t(`types.${type}.name`)}</span>
                             <span className="description">{description}</span>
                           </span>
                         </Link>
@@ -105,45 +108,45 @@ export default function PluginPage({ loaderData }: Route.ComponentProps) {
               )}
               {contents.readme && (
                 <section>
-                  <h2>README</h2>
+                  <h2>{t("plugin.readme")}</h2>
                   <Markdown html={contents.readme} />
                 </section>
               )}
             </>
           ) : (
             <section className="footprint">
-              <h2>What runs on your machine</h2>
-              <p>Contents are in another repository and were not scanned. Check them there before you install the plugin.</p>
+              <h2>{t("footprint.title")}</h2>
+              <p>{t("footprint.external")}</p>
             </section>
           )}
         </div>
 
         <aside>
           <dl className="card">
-            {plugin.author && <Fact label="Author">{plugin.author}</Fact>}
-            {plugin.claudeCode && <Fact label="Claude Code version">{plugin.claudeCode}</Fact>}
+            {plugin.author && <Fact label={t("plugin.author")}>{plugin.author}</Fact>}
+            {plugin.claudeCode && <Fact label={t("plugin.claudeCode")}>{plugin.claudeCode}</Fact>}
             {plugin.dependencies.length > 0 && (
-              <Fact label="Also installs">
+              <Fact label={t("plugin.dependencies")}>
                 <ul className="dependencies">
                   {plugin.dependencies.map(({ name, version, marketplace, hasPage }) => (
                     <li key={`${name}@${marketplace}`}>
                       {hasPage ? <Link to={`/plugins/${name}/`}>{name}</Link> : name} {version}
-                      {marketplace && ` from ${marketplace}`}
+                      {marketplace && ` ${t("plugin.dependencyFrom", { marketplace })}`}
                     </li>
                   ))}
                 </ul>
               </Fact>
             )}
-            {plugin.keywords.length > 0 && <Fact label="Keywords">{plugin.keywords.join(", ")}</Fact>}
+            {plugin.keywords.length > 0 && <Fact label={t("plugin.keywords")}>{plugin.keywords.join(", ")}</Fact>}
             {plugin.sourceUrl && (
-              <Fact label="Source">
-                <a href={plugin.sourceUrl}>{contents ? `Commit ${contents.commit}` : plugin.sourceUrl.replace("https://", "")}</a>
+              <Fact label={t("plugin.source")}>
+                <a href={plugin.sourceUrl}>{contents ? t("plugin.commit", { commit: contents.commit }) : plugin.sourceUrl.replace("https://", "")}</a>
               </Fact>
             )}
           </dl>
           {contents && (
             <section>
-              <h2>Files</h2>
+              <h2>{t("plugin.files")}</h2>
               <ul className="files">
                 {contents.files.map(({ file, url }) => (
                   <li key={file}>
@@ -155,7 +158,7 @@ export default function PluginPage({ loaderData }: Route.ComponentProps) {
           )}
           {contents && contents.releases.length > 0 && (
             <section>
-              <h2>Releases</h2>
+              <h2>{t("plugin.releases")}</h2>
               {contents.releases.map(({ version, date, notes }) => (
                 <div key={version} className="release">
                   <strong>{version}</strong> <time dateTime={date}>{formatDate(date)}</time>
@@ -185,12 +188,12 @@ function Moved({ formerName, currentName }: { formerName: string; currentName: s
       <h1>{formerName}</h1>
       {currentName ? (
         <p className="lead">
-          This plugin is now called <Link to={`/plugins/${currentName}/`}>{currentName}</Link>.
+          <Text id="plugin.renamed" values={{ plugin: currentName }} tags={{ link: <Link to={`/plugins/${currentName}/`} /> }} />
         </p>
       ) : (
-        <p className="lead">This plugin was removed from the marketplace.</p>
+        <p className="lead">{t("plugin.removed")}</p>
       )}
-      <Link to="/">See all plugins</Link>
+      <Link to="/">{t("site.allPlugins")}</Link>
     </>
   );
 }

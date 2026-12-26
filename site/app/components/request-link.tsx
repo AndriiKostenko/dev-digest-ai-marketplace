@@ -1,27 +1,28 @@
 import { REPO } from "../../site.config.ts";
+import { t } from "../../texts/text.ts";
+import { Text } from "./text.tsx";
 
 /** Opens a GitHub form with the query filled in. The user reviews and sends it there. */
 export function RequestLink({ query, isMain }: { query: string; isMain: boolean }) {
   const params = new URLSearchParams({ template: "missing-artifact.yml" });
   if (query.trim()) {
-    params.set("title", `Request: ${query.trim()}`);
+    params.set("title", t("request.issueTitle", { query: query.trim() }));
     params.set("need", query.trim());
   }
   const url = `https://github.com/${REPO}/issues/new?${params}`;
-  const warning = "The request is a public GitHub issue, so leave out client names and project details.";
   if (!isMain) {
     return (
       <p className="note request">
-        Not what you need? <a href={url}>Request an artifact</a>. {warning}
+        <Text id="request.small" tags={{ link: <a href={url} /> }} />
       </p>
     );
   }
   return (
     <div className="card">
-      <h2>Nothing matches yet</h2>
-      <p>Try fewer or more general words, or ask the maintainers to add it. {warning}</p>
+      <h2>{t("request.title")}</h2>
+      <p>{t("request.text")}</p>
       <a href={url} className="button primary">
-        Request this artifact
+        {t("request.button")}
       </a>
     </div>
   );

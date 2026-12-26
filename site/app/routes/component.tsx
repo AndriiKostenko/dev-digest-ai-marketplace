@@ -2,15 +2,17 @@ import { Link } from "react-router";
 import { fileUrl } from "../../catalog/links.ts";
 import { loadCatalog } from "../../catalog/load.ts";
 import { renderMarkdown } from "../../catalog/markdown.ts";
-import { pageTitle, TYPES } from "../artifacts.ts";
-import { describeTools } from "../components/footprint.tsx";
+import { t } from "../../texts/text.ts";
+import { pageTitle } from "../artifacts.ts";
+import { Tools } from "../components/footprint.tsx";
 import { Install } from "../components/install.tsx";
 import { Markdown } from "../components/markdown.tsx";
+import { Text } from "../components/text.tsx";
 import { TypeIcon } from "../components/type-icon.tsx";
 import type { Route } from "./+types/component";
 
 export const meta: Route.MetaFunction = ({ loaderData, params }) => [
-  { title: pageTitle(`${loaderData?.name ?? params.component} in ${params.name}`) },
+  { title: pageTitle(t("component.pageTitle", { name: loaderData?.name ?? params.component, plugin: params.name })) },
   { name: "description", content: loaderData?.description },
 ];
 
@@ -42,26 +44,30 @@ export default function ComponentPage({ loaderData }: Route.ComponentProps) {
   return (
     <>
       <Link to={pluginPage} className="back">
-        Back to {plugin}
+        {t("component.back", { plugin })}
       </Link>
       <div className="component-title">
         <TypeIcon type={type} />
         <div>
           <h1>{name}</h1>
-          <span className={`type-label type-${type}`}>{TYPES[type].label}</span> in <Link to={pluginPage}>{plugin}</Link>
+          <Text
+            id="component.typeInPlugin"
+            values={{ type: t(`types.${type}.name`), plugin }}
+            tags={{ type: <span className={`type-label type-${type}`} />, link: <Link to={pluginPage} /> }}
+          />
         </div>
       </div>
       <p className="lead">{description}</p>
       <Install plugin={plugin} marketplace={marketplace} />
       <p className="note">
-        Installs the whole {plugin} plugin. <Link to={`${pluginPage}#footprint`}>See what it runs on your machine</Link>
+        <Text id="component.installsPlugin" values={{ plugin }} tags={{ link: <Link to={`${pluginPage}#footprint`} /> }} />
       </p>
 
       <div className="columns">
         <div className="main-column">
           {body && (
             <section className="card">
-              <h2>Full text</h2>
+              <h2>{t("component.fullText")}</h2>
               <Markdown html={body} />
             </section>
           )}
@@ -70,7 +76,7 @@ export default function ComponentPage({ loaderData }: Route.ComponentProps) {
           <dl className="card">
             {(type === "skill" || type === "command") && (
               <div>
-                <dt>Start it with</dt>
+                <dt>{t("component.startWith")}</dt>
                 <dd>
                   <code>{`/${plugin}:${name}`}</code>
                 </dd>
@@ -78,19 +84,21 @@ export default function ComponentPage({ loaderData }: Route.ComponentProps) {
             )}
             {tools && (
               <div>
-                <dt>Tools</dt>
-                <dd>{describeTools(tools)}</dd>
+                <dt>{t("component.tools")}</dt>
+                <dd>
+                  <Tools {...tools} />
+                </dd>
               </div>
             )}
             <div>
-              <dt>Source</dt>
+              <dt>{t("component.source")}</dt>
               <dd>
                 <a href={source.url}>{source.file}</a>
               </dd>
             </div>
             {docs.length > 0 && (
               <div>
-                <dt>Other documents</dt>
+                <dt>{t("component.documents")}</dt>
                 {docs.map(({ file, url }) => (
                   <dd key={file}>
                     <a href={url}>{file}</a>

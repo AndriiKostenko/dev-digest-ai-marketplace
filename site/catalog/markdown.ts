@@ -1,5 +1,6 @@
 import MarkdownIt from "markdown-it";
 import path from "node:path";
+import { t } from "../texts/text.ts";
 import { fileUrl, type Location } from "./links.ts";
 
 /** Page sections use h2, so a document's own headings start below them. */
@@ -38,7 +39,7 @@ export function renderMarkdown(source: string, location: Location, file: string)
   rules.image = (tokens, index) => {
     const { escapeHtml } = markdown.utils;
     const source = attribute(tokens[index], "src");
-    return `<a href="${escapeHtml(resolve(source))}">${escapeHtml(tokens[index].content || "Image")}</a>`;
+    return `<a href="${escapeHtml(resolve(source))}">${escapeHtml(tokens[index].content || t("catalog.image"))}</a>`;
   };
   rules.heading_open = rules.heading_close = (tokens, index, options, _env, self) => {
     const token = tokens[index];
