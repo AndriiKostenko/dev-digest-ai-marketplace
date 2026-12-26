@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "jira": {
+      "type": "http",
+      "url": "https://user:url-secret@mcp.example.com/jira?key=url-secret",
+      "headers": {
+        "Authorization": "Bearer header-secret"
+      }
+    }
+  }
+}

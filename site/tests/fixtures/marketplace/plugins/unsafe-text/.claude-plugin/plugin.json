@@ -1,0 +1,8 @@
+{
+  "name": "unsafe-text",
+  "version": "0.1.0",
+  "description": "Holds text that would be dangerous if a page showed it as HTML.",
+  "author": {
+    "name": "Test Author"
+  }
+}

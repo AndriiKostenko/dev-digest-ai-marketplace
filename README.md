@@ -60,4 +60,5 @@ npm ci
 npm run dev
 ```
 
+`npm test` checks the catalog generator against the sample marketplace in `site/tests/fixtures`.
 `npm run build && npm run check && npm run preview` serves the finished site the way GitHub Pages does.

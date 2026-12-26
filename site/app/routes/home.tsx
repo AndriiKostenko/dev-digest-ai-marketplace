@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { readPlugins } from "../plugins.server.ts";
+import { loadCatalog } from "../../catalog/load.ts";
 import type { Route } from "./+types/home";
 
 export const meta: Route.MetaFunction = () => [
@@ -8,7 +8,9 @@ export const meta: Route.MetaFunction = () => [
 ];
 
 export async function loader() {
-  return { plugins: await readPlugins() };
+  const { catalog } = await loadCatalog();
+  // Only what the page shows: this data is sent to the browser.
+  return { plugins: catalog.plugins.map(({ name, description }) => ({ name, description })) };
 }
 
 export default function Home({ loaderData }: Route.ComponentProps) {

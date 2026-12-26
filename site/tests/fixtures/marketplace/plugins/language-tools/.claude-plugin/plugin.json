@@ -1,0 +1,8 @@
+{
+  "name": "language-tools",
+  "version": "0.2.0",
+  "description": "Language server for Go projects, with a log watcher and a helper command.",
+  "author": {
+    "name": "Test Author"
+  }
+}

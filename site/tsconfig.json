@@ -1,5 +1,5 @@
 {
-  "include": ["app", "scripts", "*.ts", ".react-router/types/**/*"],
+  "include": ["app", "catalog", "scripts", "tests", "*.ts", ".react-router/types/**/*"],
   "compilerOptions": {
     "target": "ES2023",
     "lib": ["DOM", "DOM.Iterable", "ES2023"],
@@ -11,6 +11,7 @@
     "allowImportingTsExtensions": true,
     "noEmit": true,
     "strict": true,
+    "erasableSyntaxOnly": true,
     "skipLibCheck": true
   }
 }

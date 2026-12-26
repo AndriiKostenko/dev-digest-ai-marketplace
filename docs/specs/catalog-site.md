@@ -118,6 +118,7 @@ interface Catalog {
   commit: string;
   marketplace: { name: string; repo: string };
   plugins: Plugin[];
+  renames: Record<string, string | null>; // Former name to current name, or null if removed
 }
 
 interface Plugin {
@@ -127,8 +128,9 @@ interface Plugin {
   version?: string;
   author?: string;
   keywords: string[];
+  aliases: string[];
   sourceKind: "local" | "external";
-  sourceUrl: string;
+  sourceUrl?: string; // Unknown for some external sources
   files: string[];
   readme?: string;
   components: Component[];
@@ -144,6 +146,7 @@ interface Component {
   description: string;
   aliases: string[];
   body?: string;
+  docs?: { path: string; text: string }[]; // Other Markdown files in a skill's folder
   sourceUrl: string; // Pinned to the commit
 }
 
@@ -158,8 +161,8 @@ interface Footprint {
   servers: { kind: "mcp" | "lsp"; name: string; target: string; envNames: string[]; file: string }[];
   monitors: { name: string; command: string; file: string }[];
   scripts: string[];
-  loadTimeCommands: { artifact: string; command: string }[];
-  tools: { artifact: string; allowed: string[] }[];
+  loadTimeCommands: { artifact: string; command: string; file: string }[];
+  tools: { artifact: string; allowed: string[] | null; denied: string[]; file: string }[]; // null: not restricted
 }
 ```
 

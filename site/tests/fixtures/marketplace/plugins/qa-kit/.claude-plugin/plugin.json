@@ -1,0 +1,8 @@
+{
+  "name": "qa-kit",
+  "version": "1.0.0",
+  "description": "Test plans and bug reports for QA engineers.",
+  "author": {
+    "name": "Test Author"
+  }
+}
