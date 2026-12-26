@@ -2,7 +2,8 @@ import { Link } from "react-router";
 import type { Artifact } from "../../search/documents.ts";
 import { excerpt, type Fragment, highlight } from "../../search/text.ts";
 import { installCommand, TYPES } from "../artifacts.ts";
-import { useCopy } from "../use-copy.ts";
+import { cardLabel, useToday } from "../age.ts";
+import { CopyButton } from "./copy-button.tsx";
 import { TypeIcon } from "./type-icon.tsx";
 
 const Highlighted = ({ parts }: { parts: Fragment[] }) => parts.map(({ text, match }, index) => (match ? <mark key={index}>{text}</mark> : text));
@@ -14,9 +15,9 @@ interface Props {
 }
 
 export function ResultCard({ artifact, terms = new Set() }: Props) {
-  const { id, type, name, plugin, description, body } = artifact;
-  const command = installCommand(plugin);
-  const { copy, textRef, copied, refused } = useCopy(command);
+  const { id, type, name, plugin, description, body, lastRelease } = artifact;
+  const today = useToday();
+  const label = today && cardLabel(lastRelease, today);
   const parts = highlight(description, terms);
   const matchIsVisible = [...parts, ...highlight(name, terms)].some(({ match }) => match);
   const fragment = matchIsVisible || !body ? undefined : excerpt(body, terms);
@@ -31,6 +32,7 @@ export function ResultCard({ artifact, terms = new Set() }: Props) {
           <span className={`type-label type-${type}`}>{TYPES[type].label}</span>
           {type !== "plugin" && ` in ${plugin}`}
         </div>
+        {label && <span className="tag">{label}</span>}
       </div>
       <p>
         <Highlighted parts={parts} />
@@ -40,11 +42,10 @@ export function ResultCard({ artifact, terms = new Set() }: Props) {
           <Highlighted parts={fragment} />
         </p>
       )}
-      {refused && <code ref={textRef}>{command}</code>}
       <div className="result-actions">
-        <button type="button" onClick={copy} aria-live="polite" aria-label={copied || refused ? undefined : `Copy install command for ${plugin}`}>
-          {copied ? "Copied" : refused ? "Selected" : "Copy install command"}
-        </button>
+        <CopyButton command={installCommand(plugin)} label={`Copy install command for ${plugin}`}>
+          Copy install command
+        </CopyButton>
         {type !== "plugin" && <span>Installs {plugin}</span>}
       </div>
     </li>

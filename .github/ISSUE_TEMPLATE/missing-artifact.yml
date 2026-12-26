@@ -1,0 +1,20 @@
+name: Missing artifact
+description: Ask for a skill, agent or plugin that the marketplace doesn't have
+title: "Request: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Leave out client names, project details, code and access keys.
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need?
+      description: Describe the task, in English or Ukrainian.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: What would you type, and what result do you expect?
