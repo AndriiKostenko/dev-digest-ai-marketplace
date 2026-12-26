@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-ai-marketplace",
+  "description": "Claude Code plugins for dev-digest",
+  "owner": {
+    "name": "Andrii Kostenko"
+  },
+  "plugins": [
+    {
+      "name": "example-plugin",
+      "source": "./plugins/example-plugin",
+      "description": "Starter plugin with one skill. Copy it to create a new plugin."
+    }
+  ]
+}

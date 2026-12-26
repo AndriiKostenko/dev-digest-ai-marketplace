@@ -1,0 +1,41 @@
+# dev-digest-ai-marketplace
+
+A [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugins/create-marketplace) for dev-digest.
+
+## Install
+
+In a Claude Code session:
+
+```text
+/plugin marketplace add AndriiKostenko/dev-digest-ai-marketplace
+/plugin install example-plugin@dev-digest-ai-marketplace
+```
+
+Auto-update is off by default. Turn it on in `/plugin` → **Marketplaces**.
+
+## Plugins
+
+| Plugin | Description |
+| :- | :- |
+| [example-plugin](plugins/example-plugin) | Starter plugin with one skill |
+
+## Add a plugin
+
+1. Copy `plugins/example-plugin` to `plugins/<name>` and set the same `<name>` in its `plugin.json`.
+2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`.
+3. Add the plugin to the table above.
+4. Run the checks (needs Python 3 and the `claude` CLI):
+
+   ```bash
+   python3 scripts/validate.py
+   ```
+
+5. Try it locally with `claude --plugin-dir plugins/<name>`.
+
+## Rules
+
+- **Version:** set `version` only in `plugin.json`, and raise it with every change to the plugin. Otherwise users keep the old copy.
+- **Self-contained:** only the plugin's own directory is installed, so don't reference `../` files. In hooks and MCP configs, use `${CLAUDE_PLUGIN_ROOT}` paths.
+- **Names are permanent:** to rename or remove a plugin, add it to `renames` in `marketplace.json`.
+- **Instructions go in skills:** a `CLAUDE.md` in a plugin isn't loaded.
+- **Review hooks, MCP servers and skills as code:** hooks and MCP servers run with the user's permissions, outside the sandbox.
